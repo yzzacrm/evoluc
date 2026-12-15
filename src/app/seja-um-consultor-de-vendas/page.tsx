@@ -41,23 +41,23 @@ export default function SejaConsultorPage() {
         <Container>
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-2">
             <div>
-              <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-600">
+              <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-400">
                 O que oferecemos
               </p>
-              <h2 className="font-display mt-4 text-3xl leading-[1.1] text-ink-950 sm:text-[2.6rem]">
+              <h2 className="font-feature-display mt-4 text-2xl uppercase leading-[1.05] tracking-tight text-white sm:text-[2.3rem]">
                 Uma parceria com estrutura
               </h2>
               <div className="mt-10 space-y-6">
                 {benefits.map(({ icon: Icon, title, text }) => (
                   <div key={title} className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-ink-100 text-ink-500">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 text-copper-400">
                       <Icon size={20} />
                     </div>
                     <div>
-                      <h3 className="font-display text-lg leading-[1.2] text-ink-950">
+                      <h3 className="font-display text-lg leading-[1.2] text-white">
                         {title}
                       </h3>
-                      <p className="mt-1 text-sm leading-relaxed text-ink-500">
+                      <p className="mt-1 text-sm leading-relaxed text-ink-300">
                         {text}
                       </p>
                     </div>

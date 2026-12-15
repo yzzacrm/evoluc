@@ -30,7 +30,7 @@ export default function PoliticaDeQualidadePage() {
       <section className="py-20 sm:py-28">
         <Container>
           <div className="mx-auto max-w-3xl">
-            <p className="text-base leading-relaxed text-ink-600">
+            <p className="text-base leading-relaxed text-ink-200">
               A Evoluc tem como compromisso entregar empreendimentos
               seguros, duráveis e alinhados às expectativas de qualidade dos
               seus clientes. Para isso, mantemos processos construtivos
@@ -43,20 +43,20 @@ export default function PoliticaDeQualidadePage() {
               {commitments.map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <CheckCircle2
-                    className="mt-0.5 shrink-0 text-ink-400"
+                    className="mt-0.5 shrink-0 text-copper-400"
                     size={20}
                   />
-                  <span className="text-sm leading-relaxed text-ink-600">
+                  <span className="text-sm leading-relaxed text-ink-200">
                     {item}
                   </span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-12 rounded-2xl border border-ink-100 p-6 text-sm text-ink-500">
+            <div className="mt-12 rounded-2xl border border-white/10 p-6 text-sm text-ink-300">
               Documentos e certificados completos podem ser solicitados pela
               página{" "}
-              <a href="/fale-conosco" className="border-b border-ink-950/20 pb-0.5 font-medium text-ink-950 hover:border-ink-950">
+              <a href="/fale-conosco" className="border-b border-white/30 pb-0.5 font-medium text-white hover:border-white">
                 Fale com a Evoluc
               </a>
               .

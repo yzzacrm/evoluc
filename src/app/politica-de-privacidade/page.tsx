@@ -20,7 +20,7 @@ export default function PoliticaDePrivacidadePage() {
 
       <section className="py-20 sm:py-28">
         <Container>
-          <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-ink-600">
+          <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-ink-200">
             <p>
               Esta página descreve, em linhas gerais, como a Evoluc
               Engenharia trata os dados pessoais coletados através deste
@@ -29,7 +29,7 @@ export default function PoliticaDePrivacidadePage() {
             </p>
 
             <div>
-              <h2 className="font-display text-xl leading-[1.2] text-ink-950">
+              <h2 className="font-display text-xl leading-[1.2] text-white">
                 1. Dados coletados
               </h2>
               <p className="mt-2">
@@ -41,7 +41,7 @@ export default function PoliticaDePrivacidadePage() {
             </div>
 
             <div>
-              <h2 className="font-display text-xl leading-[1.2] text-ink-950">
+              <h2 className="font-display text-xl leading-[1.2] text-white">
                 2. Uso das informações
               </h2>
               <p className="mt-2">
@@ -53,7 +53,7 @@ export default function PoliticaDePrivacidadePage() {
             </div>
 
             <div>
-              <h2 className="font-display text-xl leading-[1.2] text-ink-950">
+              <h2 className="font-display text-xl leading-[1.2] text-white">
                 3. Compartilhamento
               </h2>
               <p className="mt-2">
@@ -65,7 +65,7 @@ export default function PoliticaDePrivacidadePage() {
             </div>
 
             <div>
-              <h2 className="font-display text-xl leading-[1.2] text-ink-950">
+              <h2 className="font-display text-xl leading-[1.2] text-white">
                 4. Seus direitos
               </h2>
               <p className="mt-2">
@@ -73,7 +73,7 @@ export default function PoliticaDePrivacidadePage() {
                 exclusão dos seus dados através do e-mail{" "}
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="border-b border-ink-950/20 pb-0.5 font-medium text-ink-950 hover:border-ink-950"
+                  className="border-b border-white/30 pb-0.5 font-medium text-white hover:border-white"
                 >
                   {siteConfig.email}
                 </a>

@@ -79,7 +79,7 @@ export default async function BlogPostPage({
               />
             </div>
             {post.content.map((paragraph, i) => (
-              <p key={i} className="text-base leading-relaxed text-ink-600">
+              <p key={i} className="text-base leading-relaxed text-ink-200">
                 {paragraph}
               </p>
             ))}

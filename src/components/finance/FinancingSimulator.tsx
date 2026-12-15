@@ -119,15 +119,15 @@ export default function FinancingSimulator() {
           format={currency}
         />
 
-        <div className="rounded-xl border border-ink-100 p-4">
+        <div className="rounded-xl border border-white/15 p-4">
           <label className="flex items-center gap-3">
             <input
               type="checkbox"
               checked={useFgts}
               onChange={(e) => setUseFgts(e.target.checked)}
-              className="h-4 w-4 accent-ink-950"
+              className="h-4 w-4 accent-copper-500"
             />
-            <span className="text-sm font-medium text-ink-950">
+            <span className="text-sm font-medium text-white">
               Usar o saldo do FGTS na entrada
             </span>
           </label>
@@ -341,8 +341,8 @@ function SliderField({
   return (
     <div>
       <div className="flex items-center justify-between">
-        <label className="text-sm font-medium text-ink-950">{label}</label>
-        <span className="font-display text-lg text-ink-950">
+        <label className="text-sm font-medium text-white">{label}</label>
+        <span className="font-display text-lg text-copper-400">
           {format(value)}
         </span>
       </div>
@@ -353,7 +353,7 @@ function SliderField({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-full bg-ink-100 accent-ink-950"
+        className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-copper-500"
       />
     </div>
   );

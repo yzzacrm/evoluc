@@ -37,8 +37,8 @@ export default function FaleConoscoPage() {
                 value={siteConfig.address}
               />
 
-              <div className="aspect-video overflow-hidden rounded-2xl bg-gradient-to-br from-ink-100 to-ink-200">
-                <div className="flex h-full items-center justify-center text-xs text-ink-400">
+              <div className="aspect-video overflow-hidden rounded-2xl border border-white/10 bg-ink-900">
+                <div className="flex h-full items-center justify-center text-xs text-ink-300">
                   Mapa / localização
                 </div>
               </div>
@@ -65,14 +65,14 @@ function InfoRow({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink-100 text-ink-500">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-copper-400">
         <Icon size={18} />
       </div>
       <div>
-        <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-ink-400">
+        <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-ink-300">
           {label}
         </p>
-        <p className="mt-1 text-sm font-medium text-ink-950">{value}</p>
+        <p className="mt-1 text-sm font-medium text-white">{value}</p>
       </div>
     </div>
   );
