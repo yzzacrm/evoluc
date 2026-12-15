@@ -15,7 +15,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-ink-100 bg-white transition-all hover:-translate-y-1 hover:shadow-lg"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-ink-800 bg-ink-900 transition-all hover:-translate-y-1 hover:shadow-lg"
     >
       <div className="relative h-44 overflow-hidden bg-ink-900">
         <Image
@@ -38,13 +38,13 @@ export default function BlogCard({ post }: { post: BlogPost }) {
             <Clock size={13} /> {post.readTime}
           </span>
         </div>
-        <h3 className="font-display mt-3 text-xl leading-[1.2] text-ink-950">
+        <h3 className="font-display mt-3 text-xl leading-[1.2] text-white">
           {post.title}
         </h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-500">
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-300">
           {post.excerpt}
         </p>
-        <span className="mt-5 inline-flex items-center gap-1 self-start border-b border-ink-950/20 pb-1 text-sm font-medium text-ink-950 group-hover:border-ink-950">
+        <span className="mt-5 inline-flex items-center gap-1 self-start border-b border-white/20 pb-1 text-sm font-medium text-white group-hover:border-white">
           Ler artigo
           <ArrowUpRight size={16} />
         </span>

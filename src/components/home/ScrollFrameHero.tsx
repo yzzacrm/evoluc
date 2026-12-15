@@ -108,6 +108,8 @@ export default function ScrollFrameHero() {
     target: sectionRef,
     offset: ["start start", "end end"],
   });
+  const targetProgressRef = useRef(0);
+  const smoothedProgressRef = useRef(0);
 
   const drawFrame = useCallback((index: number) => {
     const canvas = canvasRef.current;
@@ -163,16 +165,12 @@ export default function ScrollFrameHero() {
     [drawFrame, loadFrame]
   );
 
+  // Só guarda o alvo (posição real do scroll); quem desenha é o loop de
+  // animação abaixo, que persegue esse alvo com suavização — técnica do
+  // pacote "Scroll Imobiliario" (smoothedProgress += (alvo - atual) * 0.12),
+  // em vez de pular direto pro quadro do scroll bruto.
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    if (!source) return;
-    const index = Math.min(
-      FRAME_COUNT - 1,
-      Math.max(0, Math.round(progress * (FRAME_COUNT - 1)))
-    );
-    requestFrame(source, index);
-    setIntroOpacity(1 - clamp01(progress / 0.06));
-    setScrollCueOpacity(1 - clamp01(progress / 0.04));
-    setCaptionIndex(Math.max(0, CAPTIONS.findIndex((c) => progress < c.ate)));
+    targetProgressRef.current = progress;
   });
 
   // Carrega o restante dos quadros em segundo plano (janela ociosa) e
@@ -182,6 +180,26 @@ export default function ScrollFrameHero() {
 
     imagesRef.current = Array(FRAME_COUNT).fill(null);
     renderedIndexRef.current = -1;
+    smoothedProgressRef.current = targetProgressRef.current;
+
+    let scrubFrameId = 0;
+    const scrubLoop = () => {
+      const target = targetProgressRef.current;
+      smoothedProgressRef.current += (target - smoothedProgressRef.current) * 0.12;
+      const progress = smoothedProgressRef.current;
+
+      const index = Math.min(
+        FRAME_COUNT - 1,
+        Math.max(0, Math.round(progress * (FRAME_COUNT - 1)))
+      );
+      requestFrame(source, index);
+      setIntroOpacity(1 - clamp01(progress / 0.06));
+      setScrollCueOpacity(1 - clamp01(progress / 0.04));
+      setCaptionIndex(Math.max(0, CAPTIONS.findIndex((c) => progress < c.ate)));
+
+      scrubFrameId = requestAnimationFrame(scrubLoop);
+    };
+    scrubFrameId = requestAnimationFrame(scrubLoop);
 
     const resizeCanvas = () => {
       const canvas = canvasRef.current;
@@ -216,6 +234,7 @@ export default function ScrollFrameHero() {
 
     window.addEventListener("resize", resizeCanvas);
     return () => {
+      cancelAnimationFrame(scrubFrameId);
       window.removeEventListener("resize", resizeCanvas);
       if (idleHandle !== undefined && "cancelIdleCallback" in window) {
         window.cancelIdleCallback(idleHandle);
@@ -286,8 +305,9 @@ export default function ScrollFrameHero() {
               <p className="text-[0.65rem] font-medium uppercase tracking-[0.4em] text-white/90 [text-shadow:0_1px_2px_rgba(0,0,0,0.9),0_2px_10px_rgba(0,0,0,0.75)] sm:text-xs">
                 {siteConfig.name} · Desde {siteConfig.founded}
               </p>
-              <h1 className="font-serif-display mx-auto mt-5 max-w-2xl text-[2.3rem] font-normal leading-[1.04] tracking-tight text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_4px_16px_rgba(0,0,0,0.75),0_12px_40px_rgba(0,0,0,0.5)] sm:mt-7 sm:text-6xl lg:text-7xl">
-                Onde a sua história ganha endereço.
+              <h1 className="font-feature-display mx-auto mt-5 max-w-3xl text-[1.9rem] uppercase leading-[1.05] tracking-tight text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_4px_16px_rgba(0,0,0,0.75),0_12px_40px_rgba(0,0,0,0.5)] sm:mt-7 sm:text-6xl lg:text-7xl">
+                Onde a sua história ganha{" "}
+                <span className="text-copper-400">endereço</span>.
               </h1>
               <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.95),0_2px_14px_rgba(0,0,0,0.75)] sm:mt-7 sm:text-base">
                 Projetamos e construímos apartamentos em São Paulo com o

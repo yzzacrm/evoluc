@@ -1,42 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #14181f;
+  /* Site inteiro em azul-marinho agora, sem seções brancas — pedido do
+     cliente ("não quero branco abaixo da hero"). */
+  --background: #0b1328;
+  --foreground: #e3e8f7;
 
-  /* Azul-marinho escuro, igual ao do anúncio "Torre Éthera" que o cliente
-     mandou como referência (amostrado da própria imagem: ~#202634) — bem
-     mais fechado/dessaturado que o azul Posca usado antes. Tons 700-950
-     seguem em direção a essa cor; 50-600 mantidos com contraste testado
-     (AA) para uso em texto de corpo. */
-  --color-ink-950: #1b202c;
-  --color-ink-900: #262e40;
-  --color-ink-800: #34405b;
-  --color-ink-700: #445479;
-  --color-ink-600: #546896;
-  --color-ink-500: #5e72a1;
-  --color-ink-400: #97a3bf;
-  --color-ink-300: #b9c2d4;
-  --color-ink-200: #d5dae7;
-  --color-ink-100: #e7ebf3;
-  --color-ink-50: #f4f6fa;
+  /* Azul-marinho escuro, amostrado direto da foto do monitor (referência
+     "Torre Éther") que o cliente mandou: ~#0c152d de fundo. É bem mais
+     saturado/azul do que a versão anterior, que o cliente apontou como
+     "muito mais cinza". Esse ink-950 é o fundo padrão do site inteiro
+     agora (não só de seções isoladas). */
+  --color-ink-950: #0b1328;
+  --color-ink-900: #0f1a38;
+  --color-ink-800: #15244c;
+  --color-ink-700: #1e336c;
+  --color-ink-600: #274390;
+  --color-ink-500: #3458bc;
+  --color-ink-400: #6784d5;
+  --color-ink-300: #9fb2e5;
+  --color-ink-200: #c7d2f0;
+  --color-ink-100: #e3e8f7;
+  --color-ink-50: #f3f5fc;
 
-  /* Acento "cobre": o "Laranja Humano" da marca (#f37021) fica só no logo.
-     No site o destaque é um cobre queimado, mais discreto, usado em
-     detalhes (sobretítulos, números, fios) e nunca em botões. */
-  --color-copper-950: #3a2516;
-  --color-copper-900: #5a3a22;
-  --color-copper-800: #7a4f2f;
-  --color-copper-700: #8f5e3a;
-  --color-copper-600: #a26d46;
-  --color-copper-500: #b3825d;
-  --color-copper-400: #c49a79;
-  --color-copper-300: #d6b79c;
-  --color-copper-200: #e6d3c2;
-  --color-copper-100: #f1e7dd;
-  --color-copper-50: #f8f3ee;
+  /* Acento laranja da marca ("Laranja Humano" #f37021), agora usado como
+     cor de destaque pelo site (títulos, números, botões) — igual ao par
+     azul-marinho + laranja do anúncio de referência. */
+  --color-copper-950: #431c04;
+  --color-copper-900: #692d07;
+  --color-copper-800: #903d09;
+  --color-copper-700: #b64d0c;
+  --color-copper-600: #dd5d0e;
+  --color-copper-500: #f17222;
+  --color-copper-400: #f48d4e;
+  --color-copper-300: #f7ac7e;
+  --color-copper-200: #facbae;
+  --color-copper-100: #fce3d4;
+  --color-copper-50: #fef3ec;
 
-  /* Areia: fundo neutro quente para seções claras */
+  /* Areia: mantido só para o botão "light" (claro sobre seção escura) */
   --color-sand-50: #faf8f5;
   --color-sand-100: #f3efe9;
 }

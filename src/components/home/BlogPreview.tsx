@@ -18,7 +18,7 @@ export default function BlogPreview() {
           />
           <Link
             href="/blog"
-            className="inline-flex shrink-0 items-center gap-1 border-b border-ink-950/20 pb-1 text-sm font-medium text-ink-950 transition-colors hover:border-ink-950"
+            className="inline-flex shrink-0 items-center gap-1 border-b border-white/20 pb-1 text-sm font-medium text-white transition-colors hover:border-white"
           >
             Ver todos os artigos
             <ArrowRight size={16} />

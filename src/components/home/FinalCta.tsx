@@ -14,8 +14,8 @@ export default function FinalCta() {
           <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-300">
             Financiamento
           </p>
-          <h2 className="font-display mx-auto mt-5 max-w-xl text-3xl leading-[1.1] text-white sm:text-[2.6rem]">
-            Descubra quanto você pode financiar
+          <h2 className="font-feature-display mx-auto mt-5 max-w-xl text-2xl uppercase leading-[1.05] tracking-tight text-white sm:text-[2.3rem]">
+            Descubra quanto <span className="text-copper-400">você pode financiar</span>
           </h2>
           <p className="mx-auto mt-5 max-w-md text-ink-300">
             Uma simulação rápida mostra as condições possíveis para o seu

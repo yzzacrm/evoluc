@@ -5,6 +5,7 @@ import Container from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import Reveal, { RevealGroup } from "@/components/ui/Reveal";
 import FloorSelector from "@/components/developments/FloorSelector";
+import GalleryCarousel from "@/components/developments/GalleryCarousel";
 import JsonLd from "@/components/JsonLd";
 import { developments, deliveredExamples, Development } from "@/lib/data";
 import { getWhatsappUrl } from "@/lib/site-config";
@@ -112,7 +113,7 @@ export default async function DevelopmentDetailPage({
               </span>
             )}
           </div>
-          <h1 className="font-display mt-5 max-w-3xl text-4xl leading-[1.1] text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_4px_16px_rgba(0,0,0,0.75),0_12px_40px_rgba(0,0,0,0.5)] sm:text-5xl lg:text-6xl">
+          <h1 className="font-feature-display mt-5 max-w-3xl text-3xl uppercase leading-[1.05] tracking-tight text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_4px_16px_rgba(0,0,0,0.75),0_12px_40px_rgba(0,0,0,0.5)] sm:text-5xl lg:text-6xl">
             {dev.name}
           </h1>
           <p className="mt-5 flex items-center gap-2 text-sm text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_2px_12px_rgba(0,0,0,0.7)]">
@@ -172,7 +173,7 @@ export default async function DevelopmentDetailPage({
             <Container>
               <RevealGroup
                 variant="scale"
-                className="grid grid-cols-2 gap-6 rounded-2xl border border-ink-100 p-6 sm:grid-cols-4 sm:p-8"
+                className="grid grid-cols-2 gap-6 rounded-2xl border border-white/10 bg-ink-900 p-6 sm:grid-cols-4 sm:p-8"
               >
                 {stats.map((s) => (
                   <Stat
@@ -194,26 +195,26 @@ export default async function DevelopmentDetailPage({
         <Container>
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-3">
             <Reveal className="lg:col-span-2">
-              <h2 className="font-display text-3xl leading-[1.1] text-ink-950 sm:text-4xl">
+              <h2 className="font-feature-display text-2xl uppercase leading-[1.05] tracking-tight text-white sm:text-3xl">
                 Sobre o empreendimento
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-ink-600">
+              <p className="mt-5 text-base leading-relaxed text-ink-300">
                 {dev.description}
               </p>
 
               {dev.story && (
-                <div className="mt-10 rounded-2xl border border-ink-100 bg-ink-50 p-6 sm:p-8">
-                  <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-600">
+                <div className="mt-10 rounded-2xl border border-white/10 bg-ink-900 p-6 sm:p-8">
+                  <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-400">
                     Uma história Evoluc
                   </p>
-                  <h3 className="font-serif-display text-2xl leading-[1.1] text-ink-950 mt-3">
+                  <h3 className="font-serif-display text-2xl leading-[1.1] text-white mt-3">
                     {dev.story.title}
                   </h3>
                   <div className="mt-4 space-y-3">
                     {dev.story.paragraphs.map((p, i) => (
                       <p
                         key={i}
-                        className="text-sm leading-relaxed text-ink-600"
+                        className="text-sm leading-relaxed text-ink-300"
                       >
                         {p}
                       </p>
@@ -224,7 +225,7 @@ export default async function DevelopmentDetailPage({
 
               {dev.highlights.length > 0 && (
                 <div className="mt-10">
-                  <h3 className="font-serif-display text-2xl leading-[1.1] text-ink-950">
+                  <h3 className="font-serif-display text-2xl leading-[1.1] text-white">
                     Destaques
                   </h3>
                   <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -232,9 +233,9 @@ export default async function DevelopmentDetailPage({
                       <li key={h} className="flex items-start gap-3">
                         <CheckCircle2
                           size={18}
-                          className="mt-0.5 shrink-0 text-ink-300"
+                          className="mt-0.5 shrink-0 text-copper-400"
                         />
-                        <span className="text-sm leading-relaxed text-ink-600">
+                        <span className="text-sm leading-relaxed text-ink-300">
                           {h}
                         </span>
                       </li>
@@ -245,7 +246,7 @@ export default async function DevelopmentDetailPage({
 
               {dev.constructionVideo && (
                 <div className="mt-12">
-                  <h3 className="font-serif-display text-2xl leading-[1.1] text-ink-950">
+                  <h3 className="font-serif-display text-2xl leading-[1.1] text-white">
                     Conheça o projeto
                   </h3>
                   <div className="mt-4 overflow-hidden rounded-xl bg-ink-950">
@@ -264,7 +265,7 @@ export default async function DevelopmentDetailPage({
 
               {dev.advancedConstructionVideo && (
                 <div className="mt-12">
-                  <h3 className="font-serif-display text-2xl leading-[1.1] text-ink-950">
+                  <h3 className="font-serif-display text-2xl leading-[1.1] text-white">
                     Obra em estágio avançado
                   </h3>
                   <div className="mt-4 overflow-hidden rounded-xl bg-ink-950">
@@ -283,40 +284,30 @@ export default async function DevelopmentDetailPage({
 
               {dev.gallery && dev.gallery.length > 0 && (
                 <div className="mt-12">
-                  <h3 className="font-serif-display text-2xl leading-[1.1] text-ink-950">
+                  <h3 className="font-serif-display text-2xl leading-[1.1] text-white">
                     Galeria
                   </h3>
-                  <RevealGroup variant="scale" className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    {dev.gallery.map((src, i) => (
-                      <div
-                        key={src}
-                        className="relative aspect-square overflow-hidden rounded-xl bg-ink-100"
-                      >
-                        <Image
-                          src={src}
-                          alt={`${dev.name} — foto ${i + 1}`}
-                          fill
-                          className="object-cover transition-transform duration-300 hover:scale-105"
-                          sizes="(min-width: 640px) 33vw, 50vw"
-                        />
-                      </div>
-                    ))}
-                  </RevealGroup>
+                  <p className="mt-1 text-sm text-ink-300">
+                    Arraste para o lado para ver mais fotos.
+                  </p>
+                  <div className="mt-4">
+                    <GalleryCarousel images={dev.gallery} name={dev.name} />
+                  </div>
                 </div>
               )}
 
               {dev.plans && dev.plans.length > 0 && !dev.floorMap && (
                 <div className="mt-12">
-                  <h3 className="font-serif-display text-2xl leading-[1.1] text-ink-950">
+                  <h3 className="font-serif-display text-2xl leading-[1.1] text-white">
                     Plantas
                   </h3>
                   <RevealGroup variant="scale" className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     {dev.plans.map((plan) => (
                       <div
                         key={plan.label}
-                        className="overflow-hidden rounded-xl border border-ink-100"
+                        className="overflow-hidden rounded-xl border border-white/10"
                       >
-                        <div className="relative aspect-[4/3] bg-ink-50">
+                        <div className="relative aspect-[4/3] bg-ink-900">
                           <Image
                             src={plan.image}
                             alt={plan.label}
@@ -325,7 +316,7 @@ export default async function DevelopmentDetailPage({
                             sizes="(min-width: 640px) 50vw, 100vw"
                           />
                         </div>
-                        <p className="border-t border-ink-100 px-4 py-3 text-center text-sm font-medium text-ink-950">
+                        <p className="border-t border-white/10 bg-ink-900 px-4 py-3 text-center text-sm font-medium text-white">
                           {plan.label}
                         </p>
                       </div>
@@ -336,12 +327,12 @@ export default async function DevelopmentDetailPage({
 
               {dev.progress && dev.progress.length > 0 && (
                 <div className="mt-12">
-                  <h3 className="font-serif-display text-2xl leading-[1.1] text-ink-950">
+                  <h3 className="font-serif-display text-2xl leading-[1.1] text-white">
                     {dev.status === "entregue"
                       ? "Obra concluída"
                       : "Acompanhe a obra"}
                   </h3>
-                  <p className="mt-1 text-sm text-ink-500">
+                  <p className="mt-1 text-sm text-ink-300">
                     {dev.status === "entregue"
                       ? "Todas as etapas da construção foram concluídas antes da entrega das chaves."
                       : "Andamento atualizado, com os mesmos dados que o morador vê na Área do Morador."}
@@ -350,16 +341,16 @@ export default async function DevelopmentDetailPage({
                     {dev.progress.map((p) => (
                       <div key={p.stage}>
                         <div className="flex items-center justify-between text-sm">
-                          <span className="font-medium text-ink-800">
+                          <span className="font-medium text-ink-100">
                             {p.stage}
                           </span>
-                          <span className="tabular-nums text-ink-500">
+                          <span className="tabular-nums text-ink-300">
                             {p.percent}%
                           </span>
                         </div>
-                        <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-ink-100">
+                        <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-ink-800">
                           <div
-                            className="h-full rounded-full bg-ink-950"
+                            className="h-full rounded-full bg-copper-500"
                             style={{ width: `${p.percent}%` }}
                           />
                         </div>
@@ -372,17 +363,17 @@ export default async function DevelopmentDetailPage({
 
             <aside>
               {dev.amenities.length > 0 && (
-                <div className="rounded-2xl border border-ink-100 bg-ink-50 p-6">
-                  <h3 className="font-serif-display text-2xl leading-[1.1] text-ink-950">
+                <div className="rounded-2xl border border-white/10 bg-ink-900 p-6">
+                  <h3 className="font-serif-display text-2xl leading-[1.1] text-white">
                     Lazer e infraestrutura
                   </h3>
                   <ul className="mt-4 space-y-2">
                     {dev.amenities.map((a) => (
                       <li
                         key={a}
-                        className="flex items-center gap-2 text-sm text-ink-600"
+                        className="flex items-center gap-2 text-sm text-ink-300"
                       >
-                        <span className="h-1 w-1 rounded-full bg-ink-300" />
+                        <span className="h-1 w-1 rounded-full bg-copper-400" />
                         {a}
                       </li>
                     ))}
@@ -430,11 +421,11 @@ function Stat({
 }) {
   return (
     <div>
-      <Icon size={18} strokeWidth={1.5} className="text-ink-400" />
-      <p className="font-serif-display mt-3 text-2xl leading-[1.1] text-ink-950">
+      <Icon size={18} strokeWidth={1.5} className="text-copper-400" />
+      <p className="font-serif-display mt-3 text-2xl leading-[1.1] text-white">
         {value}
       </p>
-      <p className="mt-1 text-xs uppercase tracking-[0.2em] text-ink-500">{label}</p>
+      <p className="mt-1 text-xs uppercase tracking-[0.2em] text-ink-300">{label}</p>
     </div>
   );
 }

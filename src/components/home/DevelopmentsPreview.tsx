@@ -19,7 +19,7 @@ const videos = videoOrderSlugs
 
 export default function DevelopmentsPreview() {
   return (
-    <section className="bg-ink-50 py-20 sm:py-28">
+    <section className="bg-ink-900 py-20 sm:py-28">
       <Container>
         <Reveal variant="left" className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading
@@ -29,7 +29,7 @@ export default function DevelopmentsPreview() {
           />
           <Link
             href="/lancamentos"
-            className="inline-flex shrink-0 items-center gap-1 border-b border-ink-950/20 pb-1 text-sm font-medium text-ink-950 transition-colors hover:border-ink-950"
+            className="inline-flex shrink-0 items-center gap-1 border-b border-white/20 pb-1 text-sm font-medium text-white transition-colors hover:border-white"
           >
             Ver todos
             <ArrowRight size={16} />
@@ -55,15 +55,15 @@ export default function DevelopmentsPreview() {
         </RevealGroup>
 
         {videos.length > 0 && (
-          <div className="mt-16 border-t border-ink-200 pt-16">
+          <div className="mt-16 border-t border-ink-800 pt-16">
             <Reveal variant="left">
-              <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-600">
+              <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-400">
                 Em obra
               </p>
-              <h3 className="font-serif-display mt-3 text-2xl text-ink-950 sm:text-3xl">
+              <h3 className="font-serif-display mt-3 text-2xl text-white sm:text-3xl">
                 Acompanhe cada canteiro
               </h3>
-              <p className="mt-2 max-w-xl text-ink-500">
+              <p className="mt-2 max-w-xl text-ink-300">
                 Imagens reais das nossas obras e dos prédios já entregues.
               </p>
             </Reveal>
@@ -92,10 +92,10 @@ export default function DevelopmentsPreview() {
                       preload="metadata"
                     />
                   </div>
-                  <p className="font-display mt-4 text-lg font-bold text-ink-900">
+                  <p className="font-display mt-4 text-lg font-bold text-white">
                     {dev.name}
                   </p>
-                  <p className="text-sm text-ink-500">
+                  <p className="text-sm text-ink-300">
                     {dev.neighborhood} — {dev.city}
                   </p>
                 </div>
