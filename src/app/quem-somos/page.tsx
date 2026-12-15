@@ -94,24 +94,24 @@ export default function QuemSomosPage() {
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
             <Reveal variant="left">
-              <p className="text-base leading-relaxed text-ink-600">
+              <p className="text-base leading-relaxed text-ink-300">
                 Desde 2012, a Evoluc cresce pela competência e pela dedicação
                 das suas equipes, com um compromisso que não mudou: entregar
                 o melhor a quem confia em nós.
               </p>
-              <p className="mt-4 text-base leading-relaxed text-ink-600">
+              <p className="mt-4 text-base leading-relaxed text-ink-300">
                 Cada empreendimento leva conforto, estética e segurança ao
                 bairro onde está. Esse cuidado começa no primeiro contato e
                 continua muito depois da entrega das chaves.
               </p>
-              <p className="mt-6 font-display text-xl italic text-ink-950">
+              <p className="mt-6 font-display text-xl italic text-white">
                 &ldquo;Evoluc. A engenharia que constrói seu futuro.&rdquo;
               </p>
-              <div className="mt-8 flex items-center gap-3 rounded-xl border border-ink-100 p-4">
-                <ShieldCheck className="shrink-0 text-ink-500" size={22} />
-                <p className="text-sm text-ink-600">
+              <div className="mt-8 flex items-center gap-3 rounded-xl border border-white/10 p-4">
+                <ShieldCheck className="shrink-0 text-copper-400" size={22} />
+                <p className="text-sm text-ink-300">
                   Processos construtivos avaliados dentro do{" "}
-                  <strong className="font-medium text-ink-950">PBQP-H</strong>,
+                  <strong className="font-medium text-white">PBQP-H</strong>,
                   o Programa Brasileiro de Qualidade e Produtividade do Habitat.
                 </p>
               </div>
@@ -119,9 +119,9 @@ export default function QuemSomosPage() {
             <Reveal
               variant="scale"
               delay={0.1}
-              className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-ink-100 to-ink-200"
+              className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-ink-900"
             >
-              <div className="absolute inset-0 flex items-center justify-center text-ink-400">
+              <div className="absolute inset-0 flex items-center justify-center text-ink-300">
                 <span className="text-sm">Foto da equipe / obra Evoluc</span>
               </div>
             </Reveal>
@@ -129,31 +129,30 @@ export default function QuemSomosPage() {
         </Container>
       </section>
 
-      <section className="bg-ink-50 py-20 sm:py-28">
+      <section className="bg-ink-900 py-20 sm:py-28">
         <Container>
           <SectionHeading
             eyebrow="Nossa história"
             title="Quatro momentos que definiram a Evoluc"
             description="Histórias reais por trás das decisões que tomamos e das obras que entregamos."
-            light={false}
           />
           <RevealGroup variant="up" stagger={0.12} className="mt-14 space-y-14">
             {founderStories.map((story) => (
               <div
                 key={story.title}
-                className="rounded-2xl border border-ink-100 bg-white p-8 sm:p-10"
+                className="rounded-2xl border border-white/10 bg-ink-800 p-8 sm:p-10"
               >
-                <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-600">
+                <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-400">
                   {story.tag}
                 </p>
-                <h3 className="font-display mt-3 text-2xl leading-[1.15] text-ink-950 sm:text-[1.75rem]">
+                <h3 className="font-display mt-3 text-2xl leading-[1.15] text-white sm:text-[1.75rem]">
                   {story.title}
                 </h3>
                 <div className="mt-5 space-y-4">
                   {story.text.map((paragraph, i) => (
                     <p
                       key={i}
-                      className="text-base leading-relaxed text-ink-600"
+                      className="text-base leading-relaxed text-ink-300"
                     >
                       {paragraph}
                     </p>
@@ -168,27 +167,27 @@ export default function QuemSomosPage() {
       <section className="py-20 sm:py-28">
         <Container>
           <RevealGroup variant="scale" className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-            <div className="rounded-2xl border border-ink-100 p-8">
-              <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-600">
+            <div className="rounded-2xl border border-white/10 p-8">
+              <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-400">
                 Propósito
               </p>
-              <h3 className="font-display mt-4 text-2xl leading-[1.15] text-ink-950">
+              <h3 className="font-display mt-4 text-2xl leading-[1.15] text-white">
                 Missão
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-ink-600">
+              <p className="mt-3 text-base leading-relaxed text-ink-300">
                 Entregar empreendimentos com engenharia rigorosa e qualidade
                 inegociável, superando as expectativas dos clientes e
                 valorizando a equipe e os parceiros em cada etapa.
               </p>
             </div>
-            <div className="rounded-2xl border border-ink-100 p-8">
-              <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-600">
+            <div className="rounded-2xl border border-white/10 p-8">
+              <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-400">
                 Direção
               </p>
-              <h3 className="font-display mt-4 text-2xl leading-[1.15] text-ink-950">
+              <h3 className="font-display mt-4 text-2xl leading-[1.15] text-white">
                 Visão
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-ink-600">
+              <p className="mt-3 text-base leading-relaxed text-ink-300">
                 Ser referência em qualidade e confiança na nossa região, com
                 projetos que melhoram a vida das pessoas e o entorno onde
                 estão.

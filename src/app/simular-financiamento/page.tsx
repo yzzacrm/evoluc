@@ -25,24 +25,24 @@ export default function SimularFinanciamentoPage() {
         </Container>
       </section>
 
-      <section className="bg-ink-50 py-20">
+      <section className="bg-ink-900 py-20">
         <Container>
-          <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-600">
+          <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-400">
             Dúvidas
           </p>
-          <h2 className="font-display mt-4 text-3xl leading-[1.1] text-ink-950 sm:text-[2.6rem]">
+          <h2 className="font-feature-display mt-4 text-2xl uppercase leading-[1.05] tracking-tight text-white sm:text-[2.3rem]">
             Perguntas frequentes
           </h2>
           <div className="mt-8 space-y-6">
             {financingFaq.map((item) => (
               <div
                 key={item.question}
-                className="rounded-xl border border-ink-100 bg-white p-6"
+                className="rounded-xl border border-white/10 bg-ink-800 p-6"
               >
-                <h3 className="font-display text-lg leading-[1.2] text-ink-950">
+                <h3 className="font-display text-lg leading-[1.2] text-white">
                   {item.question}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-500">
+                <p className="mt-2 text-sm leading-relaxed text-ink-300">
                   {item.answer}
                 </p>
               </div>

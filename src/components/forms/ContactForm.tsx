@@ -84,10 +84,10 @@ export default function ContactForm() {
         rows={5}
         className={inputClasses}
       />
-      <label className="flex items-start gap-2 text-xs text-ink-500">
+      <label className="flex items-start gap-2 text-xs text-ink-300">
         <input required type="checkbox" className="mt-0.5" />
         Li e concordo com a{" "}
-        <a href="/politica-de-privacidade" className="border-b border-ink-950/20 pb-0.5 font-medium text-ink-950 hover:border-ink-950">
+        <a href="/politica-de-privacidade" className="border-b border-white/30 pb-0.5 font-medium text-white hover:border-white">
           Política de Privacidade
         </a>{" "}
         do site.
