@@ -4,21 +4,22 @@
   --background: #ffffff;
   --foreground: #14181f;
 
-  /* Azul-marinho elegante (Posca #11114E), escolhido pelo cliente no lugar
-     do "Azul Confiança" (#1a3f5c) anterior — mais vivo, menos apagado.
-     Tons 700-950 seguem em direção à cor oficial; 50-600 mantidos com
-     contraste testado (AA) para uso em texto de corpo. */
-  --color-ink-950: #11114e;
-  --color-ink-900: #1a1a61;
-  --color-ink-800: #27277c;
-  --color-ink-700: #373795;
-  --color-ink-600: #4747ae;
-  --color-ink-500: #6464b9;
-  --color-ink-400: #9292c9;
-  --color-ink-300: #b5b5d9;
-  --color-ink-200: #d3d3e9;
-  --color-ink-100: #e6e6f4;
-  --color-ink-50: #f4f4fb;
+  /* Azul-marinho escuro, igual ao do anúncio "Torre Éthera" que o cliente
+     mandou como referência (amostrado da própria imagem: ~#202634) — bem
+     mais fechado/dessaturado que o azul Posca usado antes. Tons 700-950
+     seguem em direção a essa cor; 50-600 mantidos com contraste testado
+     (AA) para uso em texto de corpo. */
+  --color-ink-950: #1b202c;
+  --color-ink-900: #262e40;
+  --color-ink-800: #34405b;
+  --color-ink-700: #445479;
+  --color-ink-600: #546896;
+  --color-ink-500: #5e72a1;
+  --color-ink-400: #97a3bf;
+  --color-ink-300: #b9c2d4;
+  --color-ink-200: #d5dae7;
+  --color-ink-100: #e7ebf3;
+  --color-ink-50: #f4f6fa;
 
   /* Acento "cobre": o "Laranja Humano" da marca (#f37021) fica só no logo.
      No site o destaque é um cobre queimado, mais discreto, usado em
