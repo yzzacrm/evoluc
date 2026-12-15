@@ -3,55 +3,52 @@ export type FloorPlan = {
   image: string;
 };
 
-export type FloorRange = {
-  /** Ex.: "1º ao 3º andar", "Cobertura". */
-  floors: string;
+export type FloorUnit = {
   label: string;
   planImage: string;
   /** Fotos reais do decorado dessa planta — ainda não temos para o Terras Raras. */
   decoratedImages?: string[];
 };
 
+/**
+ * Calibração da foto da fachada para a seleção de andar interativa: em que
+ * fração da altura da imagem cada andar começa, e a faixa do térreo —
+ * medida diretamente na própria foto (ver comentário em `floorMap` abaixo).
+ */
+export type FloorMap = {
+  image: string;
+  imageWidth: number;
+  imageHeight: number;
+  /** Fração (0-1) do topo da imagem onde começa o andar mais alto. */
+  topFrac: number;
+  /** Altura de cada andar, em fração da imagem. */
+  floorHeightFrac: number;
+  /** Faixa clicável do térreo. */
+  terreoFrac: { start: number; end: number };
+  /** index 0 = 1º andar (mais baixo) ... último = andar mais alto. */
+  floors: FloorUnit[];
+  terreo: FloorUnit;
+};
+
+/**
+ * Gera `floors` (1º andar até o topo) repetindo um número limitado de
+ * tipos em sequência — do jeito que o cliente pediu ("em cada andar, uma
+ * planta diferente; são 3, nos demais repete"). O último andar da lista
+ * (o mais alto) recebe `topUnit` no lugar do ciclo normal.
+ */
+function buildFloors(tipos: FloorUnit[], floorCount: number, topUnit: FloorUnit): FloorUnit[] {
+  const floors: FloorUnit[] = [];
+  for (let floor = 1; floor < floorCount; floor++) {
+    floors.push(tipos[(floor - 1) % tipos.length]);
+  }
+  floors.push(topUnit);
+  return floors;
+}
+
 export type ProgressStage = {
   stage: string;
   percent: number;
 };
-
-type FloorUnit = { label: string; planImage: string };
-
-/**
- * Monta a seleção de andar com uma planta por andar: térreo e cobertura
- * únicos, e um número limitado de tipos (normalmente 3) repetindo em
- * sequência pelos andares-tipo do meio — do jeito que o cliente pediu
- * ("em cada andar, uma planta diferente; são 3, nos demais repete").
- */
-function buildFloorSelector({
-  terreo,
-  cobertura,
-  tipos,
-  totalFloors,
-}: {
-  terreo: FloorUnit;
-  cobertura: FloorUnit;
-  tipos: FloorUnit[];
-  totalFloors: number;
-}): FloorRange[] {
-  const entries: FloorRange[] = [
-    { floors: "Cobertura", label: cobertura.label, planImage: cobertura.planImage },
-  ];
-
-  for (let floor = totalFloors - 1; floor >= 1; floor--) {
-    const tipo = tipos[(floor - 1) % tipos.length];
-    entries.push({
-      floors: `${floor}º andar`,
-      label: tipo.label,
-      planImage: tipo.planImage,
-    });
-  }
-
-  entries.push({ floors: "Térreo", label: terreo.label, planImage: terreo.planImage });
-  return entries;
-}
 
 export type Development = {
   slug: string;
@@ -71,7 +68,7 @@ export type Development = {
   heroImage: string;
   gallery?: string[];
   plans?: FloorPlan[];
-  floorSelector?: FloorRange[];
+  floorMap?: FloorMap;
   progress?: ProgressStage[];
   tour3dUrl?: string;
   soldOut?: boolean;
@@ -145,23 +142,36 @@ export const developments: Development[] = [
     // testar a interface. Troque pelos dados reais do Terras Raras antes
     // de divulgar essa seção, para não informar um andar errado a quem
     // está comprando.
-    floorSelector: buildFloorSelector({
+    //
+    // topFrac/floorHeightFrac/terreoFrac foram medidos à mão na própria
+    // foto (gallery-01-fachada-diurna.jpg, 1000×563): os 8 andares ocupam
+    // de 30% a 70% da altura da imagem (5% cada), e o térreo (telhado
+    // vermelho) de 70% a 80%. Se um dia trocar a foto usada aqui, essas
+    // frações precisam ser recalibradas na nova imagem.
+    floorMap: {
+      image: "/images/developments/terras-raras-vila-carrao/gallery-01-fachada-diurna.jpg",
+      imageWidth: 1000,
+      imageHeight: 563,
+      topFrac: 0.3,
+      floorHeightFrac: 0.05,
+      terreoFrac: { start: 0.7, end: 0.8 },
+      floors: buildFloors(
+        [
+          { label: "Apto | 32,97 m²", planImage: "/images/developments/terras-raras-vila-carrao/plans/32-97.jpg" },
+          { label: "Apto | 43,65 m²", planImage: "/images/developments/terras-raras-vila-carrao/plans/43-65.jpg" },
+          { label: "Apto | 44,25 m²", planImage: "/images/developments/terras-raras-vila-carrao/plans/44-25.jpg" },
+        ],
+        8,
+        {
+          label: "Apto | 45,87 m² c/ 1 suíte",
+          planImage: "/images/developments/terras-raras-vila-carrao/plans/45-87-suite.jpg",
+        }
+      ),
       terreo: {
         label: "Apto Garden | 78,64 m²",
         planImage: "/images/developments/terras-raras-vila-carrao/plans/garden-78-64.jpg",
       },
-      cobertura: {
-        label: "Apto | 45,87 m² c/ 1 suíte",
-        planImage: "/images/developments/terras-raras-vila-carrao/plans/45-87-suite.jpg",
-      },
-      // Os 3 tipos do "andar-tipo", repetindo do 1º até o penúltimo andar.
-      tipos: [
-        { label: "Apto | 32,97 m²", planImage: "/images/developments/terras-raras-vila-carrao/plans/32-97.jpg" },
-        { label: "Apto | 43,65 m²", planImage: "/images/developments/terras-raras-vila-carrao/plans/43-65.jpg" },
-        { label: "Apto | 44,25 m²", planImage: "/images/developments/terras-raras-vila-carrao/plans/44-25.jpg" },
-      ],
-      totalFloors: 9,
-    }),
+    },
     // PLACEHOLDER: sem percentuais reais de andamento ainda — envie os
     // números atuais de cada etapa para exibirmos "Acompanhe a obra" aqui.
     constructionVideo: {

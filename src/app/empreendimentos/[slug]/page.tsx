@@ -305,7 +305,7 @@ export default async function DevelopmentDetailPage({
                 </div>
               )}
 
-              {dev.plans && dev.plans.length > 0 && !dev.floorSelector && (
+              {dev.plans && dev.plans.length > 0 && !dev.floorMap && (
                 <div className="mt-12">
                   <h3 className="font-serif-display text-2xl leading-[1.1] text-ink-950">
                     Plantas
