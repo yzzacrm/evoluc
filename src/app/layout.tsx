@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat, Playfair_Display } from "next/font/google";
+import { Archivo_Black, Montserrat, Playfair_Display } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsappButton from "@/components/layout/WhatsappButton";
@@ -17,6 +17,16 @@ const montserrat = Montserrat({
 // (estilo do pacote "Scroll Imobiliario"), sem afetar o restante do site.
 const playfair = Playfair_Display({
   variable: "--font-playfair",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Fonte bem robusta/condensada, igual à do anúncio da "Torre Éthera" que o
+// cliente mandou como referência — usada só na seleção de andar das
+// páginas de empreendimento, não no resto do site.
+const archivoBlack = Archivo_Black({
+  weight: "400",
+  variable: "--font-archivo-black",
   subsets: ["latin"],
   display: "swap",
 });
@@ -70,7 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${montserrat.variable} ${playfair.variable} h-full antialiased`}
+      className={`${montserrat.variable} ${playfair.variable} ${archivoBlack.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-ink-900">
         <JsonLd data={organizationJsonLd} />

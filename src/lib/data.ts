@@ -3,6 +3,15 @@ export type FloorPlan = {
   image: string;
 };
 
+export type FloorRange = {
+  /** Ex.: "1º ao 3º andar", "Cobertura". */
+  floors: string;
+  label: string;
+  planImage: string;
+  /** Fotos reais do decorado dessa planta — ainda não temos para o Terras Raras. */
+  decoratedImages?: string[];
+};
+
 export type ProgressStage = {
   stage: string;
   percent: number;
@@ -26,6 +35,7 @@ export type Development = {
   heroImage: string;
   gallery?: string[];
   plans?: FloorPlan[];
+  floorSelector?: FloorRange[];
   progress?: ProgressStage[];
   tour3dUrl?: string;
   soldOut?: boolean;
@@ -92,6 +102,38 @@ export const developments: Development[] = [
       { label: "Apto | 44,25 m²", image: "/images/developments/terras-raras-vila-carrao/plans/44-25.jpg" },
       { label: "Apto | 45,87 m² c/ 1 suíte", image: "/images/developments/terras-raras-vila-carrao/plans/45-87-suite.jpg" },
       { label: "Apto Garden | 78,64 m²", image: "/images/developments/terras-raras-vila-carrao/plans/garden-78-64.jpg" },
+    ],
+    // PLACEHOLDER: ainda não recebemos o memorial com a planta real de
+    // cada andar — essa distribuição é só um exemplo plausível para testar
+    // a interface. Troque "floors" (e a ordem/plantas) pelos dados reais do
+    // Terras Raras antes de divulgar essa seção, para não informar um
+    // andar errado a quem está comprando.
+    floorSelector: [
+      {
+        floors: "Cobertura (9º andar)",
+        label: "Apto | 32,97 m²",
+        planImage: "/images/developments/terras-raras-vila-carrao/plans/32-97.jpg",
+      },
+      {
+        floors: "7º ao 8º andar",
+        label: "Apto | 43,65 m²",
+        planImage: "/images/developments/terras-raras-vila-carrao/plans/43-65.jpg",
+      },
+      {
+        floors: "4º ao 6º andar",
+        label: "Apto | 44,25 m²",
+        planImage: "/images/developments/terras-raras-vila-carrao/plans/44-25.jpg",
+      },
+      {
+        floors: "1º ao 3º andar",
+        label: "Apto | 45,87 m² c/ 1 suíte",
+        planImage: "/images/developments/terras-raras-vila-carrao/plans/45-87-suite.jpg",
+      },
+      {
+        floors: "Térreo (Garden)",
+        label: "Apto Garden | 78,64 m²",
+        planImage: "/images/developments/terras-raras-vila-carrao/plans/garden-78-64.jpg",
+      },
     ],
     // PLACEHOLDER: sem percentuais reais de andamento ainda — envie os
     // números atuais de cada etapa para exibirmos "Acompanhe a obra" aqui.
