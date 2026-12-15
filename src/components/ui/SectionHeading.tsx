@@ -5,12 +5,13 @@ export default function SectionHeading({
   title,
   description,
   align = "left",
-  light = false,
+  light = true,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   align?: "left" | "center";
+  /** O site é azul-marinho por padrão — passe light={false} só nas seções que ainda têm fundo claro. */
   light?: boolean;
 }) {
   return (
@@ -32,7 +33,7 @@ export default function SectionHeading({
       )}
       <h2
         className={clsx(
-          "font-display mt-4 text-3xl leading-[1.1] sm:text-[2.6rem]",
+          "font-feature-display mt-4 text-2xl uppercase leading-[1.05] tracking-tight sm:text-[2.3rem]",
           light ? "text-white" : "text-ink-950"
         )}
       >

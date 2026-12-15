@@ -1,13 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { LayoutGrid, MessageCircle } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { LayoutGrid, MessageCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { Development } from "@/lib/data";
+import { Development, FloorUnit } from "@/lib/data";
 import { getWhatsappUrl } from "@/lib/site-config";
-
-type Tab = "planta" | "decorado";
 
 /** -1 representa o térreo; 1..N são os andares, de baixo para cima. */
 type Selection = number | null;
@@ -16,15 +15,13 @@ export default function FloorSelector({ dev }: { dev: Development }) {
   const map = dev.floorMap;
   const containerRef = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<Selection>(null);
-  const [selected, setSelected] = useState<Selection>(null);
-  const [tab, setTab] = useState<Tab>("planta");
+  const [opened, setOpened] = useState<Selection>(null);
 
   if (!map) return null;
 
   const floorCount = map.floors.length;
-  const active = hover ?? selected;
 
-  function unitFor(sel: Selection) {
+  function unitFor(sel: Selection): FloorUnit | null {
     if (sel === null) return null;
     if (sel === -1) return map!.terreo;
     return map!.floors[sel - 1] ?? null;
@@ -61,12 +58,11 @@ export default function FloorSelector({ dev }: { dev: Development }) {
   function handlePick(clientY: number) {
     const floor = floorFromClientY(clientY);
     if (floor === null) return;
-    setSelected(floor);
-    setTab("planta");
+    setOpened(floor);
   }
 
-  const current = unitFor(active);
-  const hasDecorado = Boolean(current?.decoratedImages?.length);
+  const active = hover;
+  const activeUnit = unitFor(active);
 
   return (
     <section className="bg-ink-950 py-20 sm:py-28">
@@ -81,171 +77,228 @@ export default function FloorSelector({ dev }: { dev: Development }) {
           </h2>
           <p className="mt-5 text-sm leading-relaxed text-ink-300 sm:text-base">
             Passe o mouse (ou toque, no celular) sobre a fachada do{" "}
-            {dev.name} para ver cada andar, e clique para abrir a planta.
+            {dev.name} para ver cada andar, e clique para entrar no
+            apartamento.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start">
-          {/* Fachada interativa */}
-          <div
-            ref={containerRef}
-            className="relative cursor-pointer select-none overflow-hidden rounded-2xl"
-            style={{ aspectRatio: `${map.imageWidth} / ${map.imageHeight}` }}
-            onMouseMove={(e) => handleMove(e.clientY)}
-            onMouseLeave={() => setHover(null)}
-            onClick={(e) => handlePick(e.clientY)}
-            onTouchMove={(e) => handleMove(e.touches[0].clientY)}
-            onTouchStart={(e) => handleMove(e.touches[0].clientY)}
-            onTouchEnd={(e) => handlePick(e.changedTouches[0].clientY)}
-          >
-            <Image
-              src={map.image}
-              alt={`Fachada do ${dev.name} — selecione um andar`}
-              fill
-              className="object-cover"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              priority={false}
-            />
+        {/* Fachada interativa */}
+        <div
+          ref={containerRef}
+          className="relative mt-12 cursor-pointer select-none overflow-hidden rounded-2xl"
+          style={{ aspectRatio: `${map.imageWidth} / ${map.imageHeight}` }}
+          onMouseMove={(e) => handleMove(e.clientY)}
+          onMouseLeave={() => setHover(null)}
+          onClick={(e) => handlePick(e.clientY)}
+          onTouchMove={(e) => handleMove(e.touches[0].clientY)}
+          onTouchStart={(e) => handleMove(e.touches[0].clientY)}
+          onTouchEnd={(e) => handlePick(e.changedTouches[0].clientY)}
+        >
+          <Image
+            src={map.image}
+            alt={`Fachada do ${dev.name} — selecione um andar`}
+            fill
+            className="object-cover"
+            sizes="100vw"
+            priority={false}
+          />
 
-            {/* Faixa iluminada do andar em destaque (hover ou selecionado) */}
-            {active !== null && active !== -1 && (
-              <div
-                className="pointer-events-none absolute inset-x-0 border-y-2 border-copper-300 bg-gradient-to-r from-copper-400/10 via-copper-300/55 to-copper-400/10 shadow-[0_0_40px_rgba(243,112,33,0.55)] mix-blend-screen transition-all duration-150"
-                style={{
-                  top: `${(map.topFrac + map.floorHeightFrac * (floorCount - active)) * 100}%`,
-                  height: `${map.floorHeightFrac * 100}%`,
-                }}
-              />
-            )}
-            {active === -1 && (
-              <div
-                className="pointer-events-none absolute inset-x-0 border-y-2 border-copper-300 bg-gradient-to-r from-copper-400/10 via-copper-300/55 to-copper-400/10 shadow-[0_0_40px_rgba(243,112,33,0.55)] mix-blend-screen transition-all duration-150"
-                style={{
-                  top: `${map.terreoFrac.start * 100}%`,
-                  height: `${(map.terreoFrac.end - map.terreoFrac.start) * 100}%`,
-                }}
-              />
-            )}
-
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-
-            {/* Selo com o andar em destaque */}
+          {/* Faixa iluminada do andar em destaque */}
+          {active !== null && active !== -1 && (
             <div
-              className={`pointer-events-none absolute left-4 top-4 rounded-full border border-white/20 bg-ink-950/80 px-4 py-2 backdrop-blur transition-opacity ${
-                active !== null ? "opacity-100" : "opacity-0"
-              }`}
-            >
-              <p className="text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-copper-400">
-                {active !== null ? floorLabel(active) : ""}
-              </p>
-              <p className="text-sm font-semibold text-white">
-                {current?.label ?? ""}
-              </p>
+              className="pointer-events-none absolute inset-x-0 border-y-2 border-copper-300 bg-gradient-to-r from-copper-400/10 via-copper-300/55 to-copper-400/10 shadow-[0_0_40px_rgba(243,112,33,0.55)] mix-blend-screen transition-all duration-150"
+              style={{
+                top: `${(map.topFrac + map.floorHeightFrac * (floorCount - active)) * 100}%`,
+                height: `${map.floorHeightFrac * 100}%`,
+              }}
+            />
+          )}
+          {active === -1 && (
+            <div
+              className="pointer-events-none absolute inset-x-0 border-y-2 border-copper-300 bg-gradient-to-r from-copper-400/10 via-copper-300/55 to-copper-400/10 shadow-[0_0_40px_rgba(243,112,33,0.55)] mix-blend-screen transition-all duration-150"
+              style={{
+                top: `${map.terreoFrac.start * 100}%`,
+                height: `${(map.terreoFrac.end - map.terreoFrac.start) * 100}%`,
+              }}
+            />
+          )}
+
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+
+          {/* Selo com o andar em destaque */}
+          <div
+            className={`pointer-events-none absolute left-4 top-4 rounded-full border border-white/20 bg-ink-950/80 px-4 py-2 backdrop-blur transition-opacity ${
+              active !== null ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <p className="text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-copper-400">
+              {active !== null ? floorLabel(active) : ""}
+            </p>
+            <p className="text-sm font-semibold text-white">
+              {activeUnit?.label ?? ""}
+            </p>
+          </div>
+
+          {active === null && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
+              <span className="rounded-full border border-white/25 bg-ink-950/70 px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] text-white backdrop-blur">
+                Passe o mouse sobre o prédio
+              </span>
             </div>
-
-            {active === null && (
-              <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
-                <span className="rounded-full border border-white/25 bg-ink-950/70 px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] text-white backdrop-blur">
-                  Passe o mouse sobre o prédio
-                </span>
-              </div>
-            )}
-          </div>
-
-          {/* Painel: planta ou decorado do andar selecionado */}
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
-            {selected === null ? (
-              <div className="flex h-full min-h-[280px] flex-col items-center justify-center gap-2 px-6 text-center">
-                <p className="font-feature-display text-lg uppercase text-white">
-                  Selecione um andar
-                </p>
-                <p className="text-sm text-ink-300">
-                  Clique em qualquer ponto da fachada ao lado para ver a
-                  planta daquele andar.
-                </p>
-              </div>
-            ) : (
-              <>
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <p className="text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-copper-400">
-                      {floorLabel(selected)}
-                    </p>
-                    <p className="font-feature-display mt-1 text-lg uppercase text-white sm:text-xl">
-                      {unitFor(selected)?.label}
-                    </p>
-                  </div>
-
-                  <div className="flex rounded-full border border-white/15 p-1">
-                    <button
-                      type="button"
-                      onClick={() => setTab("planta")}
-                      className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wide transition-colors ${
-                        tab === "planta"
-                          ? "bg-white text-ink-950"
-                          : "text-ink-300 hover:text-white"
-                      }`}
-                    >
-                      <LayoutGrid size={13} />
-                      Planta
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setTab("decorado")}
-                      className={`rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wide transition-colors ${
-                        tab === "decorado"
-                          ? "bg-white text-ink-950"
-                          : "text-ink-300 hover:text-white"
-                      }`}
-                    >
-                      Decorado
-                    </button>
-                  </div>
-                </div>
-
-                <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-xl bg-ink-900 sm:aspect-[16/9]">
-                  {tab === "planta" ? (
-                    <Image
-                      key={unitFor(selected)!.planImage}
-                      src={unitFor(selected)!.planImage}
-                      alt={`Planta — ${unitFor(selected)!.label}, ${floorLabel(selected)}`}
-                      fill
-                      className="object-contain p-3 sm:p-6"
-                      sizes="(min-width: 1024px) 50vw, 100vw"
-                    />
-                  ) : hasDecorado ? (
-                    <Image
-                      key={unitFor(selected)!.decoratedImages![0]}
-                      src={unitFor(selected)!.decoratedImages![0]}
-                      alt={`Decorado — ${unitFor(selected)!.label}`}
-                      fill
-                      className="object-cover"
-                      sizes="(min-width: 1024px) 50vw, 100vw"
-                    />
-                  ) : (
-                    <div className="flex h-full flex-col items-center justify-center gap-4 px-6 text-center">
-                      <p className="text-sm text-ink-300">
-                        O decorado dessa planta ainda não está disponível em
-                        fotos. Fale com a equipe para conhecer de perto.
-                      </p>
-                      <Button
-                        href={getWhatsappUrl(
-                          `Olá! Vi a planta ${unitFor(selected)!.label} (${floorLabel(selected)}) do ${dev.name} e quero saber mais sobre o decorado.`
-                        )}
-                        variant="light"
-                        size="sm"
-                      >
-                        <MessageCircle size={15} />
-                        Falar com um consultor
-                      </Button>
-                    </div>
-                  )}
-                </div>
-              </>
-            )}
-          </div>
+          )}
         </div>
       </div>
+
+      <AnimatePresence>
+        {opened !== null && (
+          <FloorPanel
+            dev={dev}
+            unit={unitFor(opened)}
+            label={floorLabel(opened)}
+            onClose={() => setOpened(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
+  );
+}
+
+function FloorPanel({
+  dev,
+  unit,
+  label,
+  onClose,
+}: {
+  dev: Development;
+  unit: FloorUnit | null;
+  label: string;
+  onClose: () => void;
+}) {
+  // Trava o scroll da página por trás enquanto a aba flutuante está aberta.
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, []);
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  if (!unit) return null;
+
+  const hasReveal = Boolean(unit.decoratedVideo || unit.decoratedImages?.length);
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-ink-950/80 p-3 backdrop-blur-sm sm:p-6"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+      onClick={onClose}
+    >
+      <motion.div
+        className="relative flex h-full w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-ink-900 shadow-2xl"
+        // "Entrando no apartamento": zoom a partir de dentro da fachada,
+        // como se a câmera avançasse até o andar escolhido.
+        initial={{ opacity: 0, scale: 0.35 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.4 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Fechar e escolher outro andar"
+          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-ink-950/70 text-white backdrop-blur transition-colors hover:border-white/40 hover:bg-ink-950"
+        >
+          <X size={20} />
+        </button>
+
+        <div className="absolute left-4 top-4 z-10 rounded-full border border-white/15 bg-ink-950/70 px-4 py-2 backdrop-blur">
+          <p className="text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-copper-400">
+            {label}
+          </p>
+          <p className="text-sm font-semibold text-white">{unit.label}</p>
+        </div>
+
+        <div className="flex-1 overflow-y-auto scrollbar-hide">
+          {hasReveal && (
+            <div className="relative h-full min-h-[70vh] w-full">
+              {unit.decoratedVideo ? (
+                <video
+                  className="absolute inset-0 h-full w-full object-cover"
+                  src={unit.decoratedVideo}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                />
+              ) : (
+                <Image
+                  src={unit.decoratedImages![0]}
+                  alt={`Decorado — ${unit.label}`}
+                  fill
+                  className="object-cover"
+                  sizes="100vw"
+                />
+              )}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/40" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-6 flex flex-col items-center gap-1 text-white">
+                <span className="text-xs font-medium uppercase tracking-[0.3em]">
+                  Role para ver a planta
+                </span>
+                <span className="text-lg">↓</span>
+              </div>
+            </div>
+          )}
+
+          <div className="flex min-h-[70vh] w-full flex-col items-center justify-center gap-6 p-6 sm:p-10">
+            <p className="text-center text-xs font-semibold uppercase tracking-[0.3em] text-copper-400">
+              Planta — {unit.label}
+            </p>
+            <div className="relative aspect-[4/3] w-full max-w-xl flex-1">
+              <Image
+                src={unit.planImage}
+                alt={`Planta — ${unit.label}, ${label}`}
+                fill
+                className="object-contain"
+                sizes="(min-width: 640px) 600px, 100vw"
+              />
+            </div>
+            {!hasReveal && (
+              <div className="flex flex-col items-center gap-3 text-center">
+                <p className="max-w-sm text-sm text-ink-300">
+                  O decorado dessa planta ainda não está disponível em
+                  fotos ou vídeo. Fale com a equipe para conhecer de perto.
+                </p>
+                <Button
+                  href={getWhatsappUrl(
+                    `Olá! Vi a planta ${unit.label} (${label}) do ${dev.name} e quero saber mais sobre o decorado.`
+                  )}
+                  variant="light"
+                  size="sm"
+                >
+                  <MessageCircle size={15} />
+                  Falar com um consultor
+                </Button>
+              </div>
+            )}
+            <Button onClick={onClose} variant="ghost" size="sm">
+              <LayoutGrid size={14} />
+              Escolher outro andar
+            </Button>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
   );
 }

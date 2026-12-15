@@ -19,10 +19,10 @@ export default function DevelopmentCard({
   return (
     <Link
       href={`/empreendimentos/${dev.slug}`}
-      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg ${
+      className={`group flex flex-col overflow-hidden rounded-2xl border bg-ink-900 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg ${
         featured
-          ? "border-ink-200"
-          : "border-ink-100"
+          ? "border-ink-700"
+          : "border-ink-800"
       }`}
     >
       <div
@@ -62,18 +62,18 @@ export default function DevelopmentCard({
         </div>
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-600">
+        <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-400">
           {dev.neighborhood} · {dev.city}
         </p>
-        <h3 className="font-serif-display mt-3 text-2xl leading-[1.1] text-ink-950">
+        <h3 className="font-serif-display mt-3 text-2xl leading-[1.1] text-white">
           {dev.name}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-ink-500">
+        <p className="mt-2 text-sm leading-relaxed text-ink-300">
           {dev.tagline}
         </p>
 
         {(dev.landArea !== "—" || dev.typologies !== "—" || dev.parkingSpots > 0) && (
-          <div className="mt-5 grid grid-cols-3 gap-2 border-t border-ink-100 pt-5 text-xs text-ink-500">
+          <div className="mt-5 grid grid-cols-3 gap-2 border-t border-ink-800 pt-5 text-xs text-ink-300">
             {dev.landArea !== "—" && (
               <div className="flex flex-col items-start gap-1">
                 <LandPlot size={16} className="text-ink-400" />
@@ -95,7 +95,7 @@ export default function DevelopmentCard({
           </div>
         )}
 
-        <span className="mt-6 inline-flex items-center gap-1 self-start border-b border-ink-950/20 pb-1 text-sm font-medium text-ink-950 transition-colors group-hover:border-ink-950">
+        <span className="mt-6 inline-flex items-center gap-1 self-start border-b border-white/20 pb-1 text-sm font-medium text-white transition-colors group-hover:border-white">
           Ver o empreendimento
           <ArrowUpRight
             size={16}

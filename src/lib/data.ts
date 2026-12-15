@@ -6,6 +6,8 @@ export type FloorPlan = {
 export type FloorUnit = {
   label: string;
   planImage: string;
+  /** Vídeo real do decorado dessa planta — ainda não temos para o Terras Raras. */
+  decoratedVideo?: string;
   /** Fotos reais do decorado dessa planta — ainda não temos para o Terras Raras. */
   decoratedImages?: string[];
 };

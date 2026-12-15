@@ -14,10 +14,10 @@ export default function Differentials() {
           <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-300">
             Por que a Evoluc
           </p>
-          <h2 className="font-serif-display mt-4 text-3xl font-medium leading-[1.05] tracking-tight text-white sm:text-5xl">
+          <h2 className="font-feature-display mt-4 text-3xl uppercase leading-[1.05] tracking-tight text-white sm:text-5xl">
             Mais do que apartamentos.
             <br />
-            <em className="italic text-ink-300">Novas histórias.</em>
+            <span className="text-copper-400">Novas histórias.</span>
           </h2>
         </Reveal>
 

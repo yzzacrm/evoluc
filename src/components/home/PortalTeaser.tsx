@@ -44,7 +44,7 @@ export default function PortalTeaser() {
             <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-300">
               Área do Morador
             </p>
-            <h2 className="font-display mt-4 text-3xl leading-[1.1] text-white sm:text-[2.6rem]">
+            <h2 className="font-feature-display mt-4 text-2xl uppercase leading-[1.05] tracking-tight text-white sm:text-[2.3rem]">
               Tudo sobre o seu imóvel, em um só lugar
             </h2>
             <p className="mt-5 text-base leading-relaxed text-ink-300">

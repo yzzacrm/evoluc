@@ -135,6 +135,7 @@ export default function QuemSomosPage() {
             eyebrow="Nossa história"
             title="Quatro momentos que definiram a Evoluc"
             description="Histórias reais por trás das decisões que tomamos e das obras que entregamos."
+            light={false}
           />
           <RevealGroup variant="up" stagger={0.12} className="mt-14 space-y-14">
             {founderStories.map((story) => (

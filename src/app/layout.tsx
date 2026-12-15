@@ -82,7 +82,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${montserrat.variable} ${playfair.variable} ${archivoBlack.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-ink-900">
+      <body className="min-h-full flex flex-col bg-ink-950 text-ink-100">
         <JsonLd data={organizationJsonLd} />
         <Header />
         <main className="flex-1">{children}</main>

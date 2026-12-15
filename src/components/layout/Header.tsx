@@ -36,8 +36,8 @@ export default function Header() {
       className={clsx(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         solid
-          ? "bg-white/95 backdrop-blur shadow-sm border-b border-ink-100"
-          : "bg-white/60 backdrop-blur-md"
+          ? "bg-ink-950/95 backdrop-blur shadow-sm border-b border-white/10"
+          : "bg-ink-950/50 backdrop-blur-md"
       )}
     >
       <Container>
@@ -49,7 +49,7 @@ export default function Header() {
               width={271}
               height={72}
               priority
-              className="h-9 w-auto"
+              className="h-9 w-auto brightness-0 invert"
             />
           </Link>
 
@@ -58,12 +58,7 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={clsx(
-                  "text-sm font-medium transition-colors",
-                  solid
-                    ? "text-ink-600 hover:text-ink-950"
-                    : "text-ink-800 hover:text-ink-950"
-                )}
+                className="text-sm font-medium text-ink-200 transition-colors hover:text-white"
               >
                 {item.label}
               </Link>
@@ -73,10 +68,7 @@ export default function Header() {
           <div className="hidden lg:flex items-center gap-3">
             <a
               href={`tel:+55${siteConfig.phone.replace(/\D/g, "")}`}
-              className={clsx(
-                "flex items-center gap-2 text-sm font-medium",
-                solid ? "text-ink-700" : "text-ink-950"
-              )}
+              className="flex items-center gap-2 text-sm font-medium text-white"
             >
               <Phone size={16} />
               {siteConfig.phone}
@@ -87,10 +79,7 @@ export default function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             aria-expanded={open}
-            className={clsx(
-              "lg:hidden inline-flex items-center justify-center rounded-full p-2",
-              "text-ink-950"
-            )}
+            className="lg:hidden inline-flex items-center justify-center rounded-full p-2 text-white"
           >
             {open ? <X size={26} /> : <Menu size={26} />}
           </button>
@@ -104,21 +93,21 @@ export default function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="lg:hidden overflow-hidden bg-white border-t border-ink-100 shadow-lg"
+            className="lg:hidden overflow-hidden bg-ink-950 border-t border-white/10 shadow-lg"
           >
             <Container className="py-6 flex flex-col gap-1">
               {[...mainNav, ...utilityNav].map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="rounded-lg px-3 py-3 text-base font-medium text-ink-800 hover:bg-ink-50"
+                  className="rounded-lg px-3 py-3 text-base font-medium text-ink-200 hover:bg-white/5 hover:text-white"
                 >
                   {item.label}
                 </Link>
               ))}
               <a
                 href={`tel:+55${siteConfig.phone.replace(/\D/g, "")}`}
-                className="mt-2 flex items-center justify-center gap-2 rounded-full border border-ink-200 px-4 py-3 text-base font-medium text-ink-800"
+                className="mt-2 flex items-center justify-center gap-2 rounded-full border border-white/15 px-4 py-3 text-base font-medium text-white"
               >
                 <Phone size={18} />
                 {siteConfig.phone}
