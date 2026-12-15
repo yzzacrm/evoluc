@@ -31,7 +31,7 @@ export default function FloorSelector({ dev }: { dev: Development }) {
             <span className="text-copper-400">andar ideal</span> para você
           </h2>
           <p className="mt-5 text-sm leading-relaxed text-ink-300 sm:text-base">
-            Selecione uma faixa de andares do {dev.name} e veja a planta do
+            Selecione um andar do {dev.name} e veja a planta do
             apartamento correspondente.
           </p>
         </div>
@@ -75,7 +75,7 @@ export default function FloorSelector({ dev }: { dev: Development }) {
             ))}
           </div>
 
-          {/* Painel: planta ou decorado da faixa selecionada */}
+          {/* Painel: planta ou decorado do andar selecionado */}
           <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>

@@ -17,6 +17,42 @@ export type ProgressStage = {
   percent: number;
 };
 
+type FloorUnit = { label: string; planImage: string };
+
+/**
+ * Monta a seleção de andar com uma planta por andar: térreo e cobertura
+ * únicos, e um número limitado de tipos (normalmente 3) repetindo em
+ * sequência pelos andares-tipo do meio — do jeito que o cliente pediu
+ * ("em cada andar, uma planta diferente; são 3, nos demais repete").
+ */
+function buildFloorSelector({
+  terreo,
+  cobertura,
+  tipos,
+  totalFloors,
+}: {
+  terreo: FloorUnit;
+  cobertura: FloorUnit;
+  tipos: FloorUnit[];
+  totalFloors: number;
+}): FloorRange[] {
+  const entries: FloorRange[] = [
+    { floors: "Cobertura", label: cobertura.label, planImage: cobertura.planImage },
+  ];
+
+  for (let floor = totalFloors - 1; floor >= 1; floor--) {
+    const tipo = tipos[(floor - 1) % tipos.length];
+    entries.push({
+      floors: `${floor}º andar`,
+      label: tipo.label,
+      planImage: tipo.planImage,
+    });
+  }
+
+  entries.push({ floors: "Térreo", label: terreo.label, planImage: terreo.planImage });
+  return entries;
+}
+
 export type Development = {
   slug: string;
   name: string;
@@ -104,37 +140,28 @@ export const developments: Development[] = [
       { label: "Apto Garden | 78,64 m²", image: "/images/developments/terras-raras-vila-carrao/plans/garden-78-64.jpg" },
     ],
     // PLACEHOLDER: ainda não recebemos o memorial com a planta real de
-    // cada andar — essa distribuição é só um exemplo plausível para testar
-    // a interface. Troque "floors" (e a ordem/plantas) pelos dados reais do
-    // Terras Raras antes de divulgar essa seção, para não informar um
-    // andar errado a quem está comprando.
-    floorSelector: [
-      {
-        floors: "Cobertura (9º andar)",
-        label: "Apto | 32,97 m²",
-        planImage: "/images/developments/terras-raras-vila-carrao/plans/32-97.jpg",
-      },
-      {
-        floors: "7º ao 8º andar",
-        label: "Apto | 43,65 m²",
-        planImage: "/images/developments/terras-raras-vila-carrao/plans/43-65.jpg",
-      },
-      {
-        floors: "4º ao 6º andar",
-        label: "Apto | 44,25 m²",
-        planImage: "/images/developments/terras-raras-vila-carrao/plans/44-25.jpg",
-      },
-      {
-        floors: "1º ao 3º andar",
-        label: "Apto | 45,87 m² c/ 1 suíte",
-        planImage: "/images/developments/terras-raras-vila-carrao/plans/45-87-suite.jpg",
-      },
-      {
-        floors: "Térreo (Garden)",
+    // cada andar — essa distribuição (1 planta diferente por andar, com
+    // 3 tipos repetindo nos andares-tipo) é só um exemplo plausível para
+    // testar a interface. Troque pelos dados reais do Terras Raras antes
+    // de divulgar essa seção, para não informar um andar errado a quem
+    // está comprando.
+    floorSelector: buildFloorSelector({
+      terreo: {
         label: "Apto Garden | 78,64 m²",
         planImage: "/images/developments/terras-raras-vila-carrao/plans/garden-78-64.jpg",
       },
-    ],
+      cobertura: {
+        label: "Apto | 45,87 m² c/ 1 suíte",
+        planImage: "/images/developments/terras-raras-vila-carrao/plans/45-87-suite.jpg",
+      },
+      // Os 3 tipos do "andar-tipo", repetindo do 1º até o penúltimo andar.
+      tipos: [
+        { label: "Apto | 32,97 m²", planImage: "/images/developments/terras-raras-vila-carrao/plans/32-97.jpg" },
+        { label: "Apto | 43,65 m²", planImage: "/images/developments/terras-raras-vila-carrao/plans/43-65.jpg" },
+        { label: "Apto | 44,25 m²", planImage: "/images/developments/terras-raras-vila-carrao/plans/44-25.jpg" },
+      ],
+      totalFloors: 9,
+    }),
     // PLACEHOLDER: sem percentuais reais de andamento ainda — envie os
     // números atuais de cada etapa para exibirmos "Acompanhe a obra" aqui.
     constructionVideo: {
