@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Container from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import Reveal, { RevealGroup } from "@/components/ui/Reveal";
+import FloorSelector from "@/components/developments/FloorSelector";
 import JsonLd from "@/components/JsonLd";
 import { developments, deliveredExamples, Development } from "@/lib/data";
 import { getWhatsappUrl } from "@/lib/site-config";
@@ -187,6 +188,8 @@ export default async function DevelopmentDetailPage({
         );
       })()}
 
+      <FloorSelector dev={dev} />
+
       <section className="pb-16">
         <Container>
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-3">
@@ -302,7 +305,7 @@ export default async function DevelopmentDetailPage({
                 </div>
               )}
 
-              {dev.plans && dev.plans.length > 0 && (
+              {dev.plans && dev.plans.length > 0 && !dev.floorSelector && (
                 <div className="mt-12">
                   <h3 className="font-serif-display text-2xl leading-[1.1] text-ink-950">
                     Plantas
