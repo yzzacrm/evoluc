@@ -14,18 +14,21 @@ import Container from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/lib/site-config";
 
-// Hero com sequência de imagens (90 quadros extraídos do vídeo do
-// apartamento decorado Evoluc) desenhada num <canvas> e "esfregada" pelo
-// scroll — técnica do pacote "Scroll Imobiliario". Diferente do <video>,
-// não depende do navegador decodificar vídeo durante o scroll, então não
-// há risco de tela preta/azulada no primeiro scroll no mobile.
+// Hero com sequência de imagens (96 quadros extraídos de um vídeo gerado
+// por IA do prédio do Terras Raras: câmera fixa, dia virando noite, e
+// depois uma aproximação no prédio à noite) desenhada num <canvas> e
+// "esfregada" pelo scroll — técnica do pacote "Scroll Imobiliario".
+// Diferente do <video>, não depende do navegador decodificar vídeo durante
+// o scroll, então não há risco de tela preta/azulada no primeiro scroll
+// no mobile.
 
-const FRAME_COUNT = 90;
+const FRAME_COUNT = 96;
 
 // Uma legenda por trecho do vídeo; `ate` é a fração do scroll em que o
-// trecho termina.
+// trecho termina (dia virando noite até 50%, aproximação depois).
 const CAPTIONS = [
-  { ate: 1.01, texto: "Bem-vindo ao apartamento decorado Evoluc." },
+  { ate: 0.5, texto: "Onde o dia termina, sua história começa." },
+  { ate: 1.01, texto: "Terras Raras Vila Carrão." },
 ];
 
 type Source = {
@@ -35,15 +38,15 @@ type Source = {
 };
 
 const desktopSource: Source = {
-  base: "/images/hero-sequence/desktop",
-  poster: "/videos/take-1-poster.jpg",
-  pad: 2,
+  base: "/images/hero-sequence-obra/desktop",
+  poster: "/images/hero-sequence-obra/poster-desktop.jpg",
+  pad: 3,
 };
 
 const mobileSource: Source = {
-  base: "/images/hero-sequence/mobile",
-  poster: "/videos/mobile/take-1-poster.jpg",
-  pad: 2,
+  base: "/images/hero-sequence-obra/mobile",
+  poster: "/images/hero-sequence-obra/poster-mobile.jpg",
+  pad: 3,
 };
 
 function frameSrc(base: string, index: number, pad: number) {
@@ -330,7 +333,7 @@ export default function ScrollFrameHero() {
           className="pointer-events-none absolute inset-x-0 bottom-24 hidden flex-col items-center text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_2px_10px_rgba(0,0,0,0.7)] sm:flex"
         >
           <span className="text-xs font-medium uppercase tracking-[0.3em]">
-            Role para ver o decorado
+            Role para ver o prédio
           </span>
           <ChevronDown className="mt-2" size={20} />
         </div>
