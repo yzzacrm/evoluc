@@ -20,9 +20,7 @@ export default function DevelopmentCard({
     <Link
       href={`/empreendimentos/${dev.slug}`}
       className={`group flex flex-col overflow-hidden rounded-2xl border bg-ink-900 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg ${
-        featured
-          ? "border-ink-700"
-          : "border-ink-800"
+        featured ? "border-white/15" : "border-white/10"
       }`}
     >
       <div
@@ -40,21 +38,21 @@ export default function DevelopmentCard({
           />
         )}
         {dev.promoBadge && (
-          <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-ink-950 backdrop-blur">
+          <span className="absolute right-4 top-4 rounded-full border border-white/40 bg-white/25 px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-white backdrop-blur-md">
             {dev.promoBadge}
           </span>
         )}
         <div className="absolute left-4 top-4 flex flex-wrap gap-2">
           {featured && (
-            <span className="rounded-full bg-white/90 px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-ink-950 backdrop-blur">
+            <span className="rounded-full border border-white/40 bg-white/25 px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-white backdrop-blur-md">
               Destaque
             </span>
           )}
-          <span className="rounded-full bg-ink-950/60 px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-white backdrop-blur">
+          <span className="rounded-full border border-white/15 bg-ink-950/30 px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-white backdrop-blur-md">
             {statusLabel[dev.status]}
           </span>
           {dev.soldOut && (
-            <span className="flex items-center gap-1 rounded-full bg-ink-950/60 px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-white backdrop-blur">
+            <span className="flex items-center gap-1 rounded-full border border-white/15 bg-ink-950/30 px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-white backdrop-blur-md">
               <BadgeCheck size={12} />
               100% vendido
             </span>
@@ -73,22 +71,28 @@ export default function DevelopmentCard({
         </p>
 
         {(dev.landArea !== "—" || dev.typologies !== "—" || dev.parkingSpots > 0) && (
-          <div className="mt-5 grid grid-cols-3 gap-2 border-t border-ink-800 pt-5 text-xs text-ink-300">
+          <div className="mt-5 grid grid-cols-3 gap-2 border-t border-white/10 pt-5 text-xs text-ink-300">
             {dev.landArea !== "—" && (
-              <div className="flex flex-col items-start gap-1">
-                <LandPlot size={16} className="text-ink-400" />
+              <div className="flex flex-col items-start gap-2">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 backdrop-blur-md">
+                  <LandPlot size={15} className="text-copper-400" />
+                </span>
                 {dev.landArea}
               </div>
             )}
             {dev.typologies !== "—" && (
-              <div className="flex flex-col items-start gap-1">
-                <Home size={16} className="text-ink-400" />
+              <div className="flex flex-col items-start gap-2">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 backdrop-blur-md">
+                  <Home size={15} className="text-copper-400" />
+                </span>
                 {dev.typologies}
               </div>
             )}
             {dev.parkingSpots > 0 && (
-              <div className="flex flex-col items-start gap-1">
-                <Car size={16} className="text-ink-400" />
+              <div className="flex flex-col items-start gap-2">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 backdrop-blur-md">
+                  <Car size={15} className="text-copper-400" />
+                </span>
                 {dev.parkingSpots} vagas
               </div>
             )}
