@@ -1,6 +1,6 @@
 import Container from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import Reveal, { RevealGroup } from "@/components/ui/Reveal";
+import ScrollReveal, { ScrollRevealGroup } from "@/components/ui/ScrollReveal";
 import {
   MessageSquare,
   BellRing,
@@ -40,7 +40,7 @@ export default function PortalTeaser() {
     <section className="bg-ink-950 py-20 sm:py-28">
       <Container>
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
-          <Reveal variant="left">
+          <ScrollReveal variant="left">
             <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-300">
               Área do Morador
             </p>
@@ -58,9 +58,9 @@ export default function PortalTeaser() {
                 Falar com a Evoluc
               </Button>
             </div>
-          </Reveal>
+          </ScrollReveal>
 
-          <RevealGroup
+          <ScrollRevealGroup
             variant="scale"
             className="grid grid-cols-1 gap-4 sm:grid-cols-2"
           >
@@ -80,7 +80,7 @@ export default function PortalTeaser() {
                 </p>
               </div>
             ))}
-          </RevealGroup>
+          </ScrollRevealGroup>
         </div>
       </Container>
     </section>

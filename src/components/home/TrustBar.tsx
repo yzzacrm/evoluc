@@ -1,5 +1,5 @@
 import Container from "@/components/ui/Container";
-import { RevealGroup } from "@/components/ui/Reveal";
+import { ScrollRevealGroup } from "@/components/ui/ScrollReveal";
 import { siteConfig } from "@/lib/site-config";
 
 const items = [
@@ -21,7 +21,7 @@ export default function TrustBar() {
   return (
     <div className="relative z-10 -mt-16 pb-4">
       <Container>
-        <RevealGroup
+        <ScrollRevealGroup
           variant="scale"
           className="grid grid-cols-1 divide-y divide-ink-100 rounded-2xl border border-ink-100 bg-white shadow-xl shadow-ink-950/5 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
         >
@@ -33,7 +33,7 @@ export default function TrustBar() {
               <p className="mt-1.5 text-xs tracking-wide text-ink-500">{subtitle}</p>
             </div>
           ))}
-        </RevealGroup>
+        </ScrollRevealGroup>
       </Container>
     </div>
   );
