@@ -16,6 +16,24 @@ export default function FloorSelector({ dev }: { dev: Development }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<Selection>(null);
   const [opened, setOpened] = useState<Selection>(null);
+  // Em quem não tem cursor de mouse, arrastar o dedo em cima da fachada pra
+  // acertar uma faixa fina de andar é impreciso e ainda briga com o gesto
+  // de rolar a página. Para esses dispositivos (toque) a gente troca a
+  // fachada "arraste e solte" por uma lista de botões grandes, um por
+  // andar, fáceis de tocar.
+  // Começa em false (igual ao HTML renderizado no servidor, que não sabe
+  // se quem vai abrir tem mouse ou toque) e só corrige depois de montado,
+  // para não dar erro de hidratação.
+  const [coarsePointer, setCoarsePointer] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(pointer: coarse)");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sincroniza com matchMedia (API só existe no navegador); não dá pra saber isso durante o render do servidor.
+    setCoarsePointer(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setCoarsePointer(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
 
   if (!map) return null;
 
@@ -61,6 +79,13 @@ export default function FloorSelector({ dev }: { dev: Development }) {
     setOpened(floor);
   }
 
+  // Usado pelos botões de andar (toque): já seleciona e abre direto, sem
+  // precisar acertar uma faixa fina na imagem.
+  function pick(floor: Selection) {
+    setHover(floor);
+    setOpened(floor);
+  }
+
   const active = hover;
   const activeUnit = unitFor(active);
 
@@ -76,23 +101,29 @@ export default function FloorSelector({ dev }: { dev: Development }) {
             <span className="text-copper-400">andar ideal</span> para você
           </h2>
           <p className="mt-5 text-sm leading-relaxed text-ink-300 sm:text-base">
-            Passe o mouse (ou toque, no celular) sobre a fachada do{" "}
-            {dev.name} para ver cada andar, e clique para entrar no
-            apartamento.
+            {coarsePointer ? (
+              <>Toque em um andar na lista abaixo da fachada do {dev.name} para entrar no apartamento.</>
+            ) : (
+              <>
+                Passe o mouse sobre a fachada do {dev.name} para ver cada
+                andar, e clique para entrar no apartamento.
+              </>
+            )}
           </p>
         </div>
 
-        {/* Fachada interativa */}
+        {/* Fachada interativa — em quem tem mouse, passar por cima já
+            prevê o andar; em quem usa toque, a seleção é só pelos botões
+            logo abaixo (ver coarsePointer). */}
         <div
           ref={containerRef}
-          className="relative mt-12 cursor-pointer select-none overflow-hidden rounded-2xl"
+          className={`relative mt-12 select-none overflow-hidden rounded-2xl ${
+            coarsePointer ? "" : "cursor-pointer"
+          }`}
           style={{ aspectRatio: `${map.imageWidth} / ${map.imageHeight}` }}
-          onMouseMove={(e) => handleMove(e.clientY)}
-          onMouseLeave={() => setHover(null)}
-          onClick={(e) => handlePick(e.clientY)}
-          onTouchMove={(e) => handleMove(e.touches[0].clientY)}
-          onTouchStart={(e) => handleMove(e.touches[0].clientY)}
-          onTouchEnd={(e) => handlePick(e.changedTouches[0].clientY)}
+          onMouseMove={coarsePointer ? undefined : (e) => handleMove(e.clientY)}
+          onMouseLeave={coarsePointer ? undefined : () => setHover(null)}
+          onClick={coarsePointer ? undefined : (e) => handlePick(e.clientY)}
         >
           <Image
             src={map.image}
@@ -139,7 +170,7 @@ export default function FloorSelector({ dev }: { dev: Development }) {
             </p>
           </div>
 
-          {active === null && (
+          {!coarsePointer && active === null && (
             <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
               <span className="rounded-full border border-white/25 bg-ink-950/70 px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] text-white backdrop-blur">
                 Passe o mouse sobre o prédio
@@ -147,6 +178,33 @@ export default function FloorSelector({ dev }: { dev: Development }) {
             </div>
           )}
         </div>
+
+        {/* Lista de andares para quem usa toque (sem cursor de mouse para
+            prever a faixa antes de clicar): botões grandes, fáceis de
+            acertar, cada um abre a planta do andar direto. */}
+        {coarsePointer && (
+          <div className="mt-5 flex flex-wrap gap-2">
+            {Array.from({ length: floorCount }, (_, i) => floorCount - i).map(
+              (floor) => (
+                <button
+                  key={floor}
+                  type="button"
+                  onClick={() => pick(floor)}
+                  className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white backdrop-blur-md transition-colors active:bg-white/15"
+                >
+                  {floor}º andar
+                </button>
+              )
+            )}
+            <button
+              type="button"
+              onClick={() => pick(-1)}
+              className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white backdrop-blur-md transition-colors active:bg-white/15"
+            >
+              Térreo
+            </button>
+          </div>
+        )}
       </div>
 
       <AnimatePresence>
