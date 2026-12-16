@@ -1,13 +1,13 @@
 import Container from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import Reveal from "@/components/ui/Reveal";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import { siteConfig } from "@/lib/site-config";
 
 export default function FinalCta() {
   return (
     <section className="py-20 sm:py-28">
       <Container>
-        <Reveal
+        <ScrollReveal
           variant="scale"
           className="overflow-hidden rounded-3xl bg-ink-950 px-8 py-16 text-center sm:px-16 sm:py-20"
         >
@@ -32,7 +32,7 @@ export default function FinalCta() {
               ou ligue {siteConfig.phone}
             </a>
           </div>
-        </Reveal>
+        </ScrollReveal>
       </Container>
     </section>
   );

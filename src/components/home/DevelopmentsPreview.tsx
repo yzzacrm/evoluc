@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
-import Reveal, { RevealGroup } from "@/components/ui/Reveal";
+import ScrollReveal, { ScrollRevealGroup } from "@/components/ui/ScrollReveal";
 import DevelopmentCard from "@/components/developments/DevelopmentCard";
 import ConstructionVideosCarousel from "@/components/developments/ConstructionVideosCarousel";
 import { developments, deliveredExamples, Development } from "@/lib/data";
@@ -22,7 +22,7 @@ export default function DevelopmentsPreview() {
   return (
     <section className="bg-ink-900 py-20 sm:py-28">
       <Container>
-        <Reveal variant="left" className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <ScrollReveal variant="left" className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading
             eyebrow="Empreendimentos"
             title="Endereços pensados para viver bem"
@@ -35,9 +35,9 @@ export default function DevelopmentsPreview() {
             Ver todos
             <ArrowRight size={16} />
           </Link>
-        </Reveal>
+        </ScrollReveal>
 
-        <RevealGroup
+        <ScrollRevealGroup
           variant="scale"
           className="scrollbar-hide -mx-6 mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-4"
         >
@@ -53,11 +53,11 @@ export default function DevelopmentsPreview() {
               <DevelopmentCard dev={dev} featured={i === 0} />
             </div>
           ))}
-        </RevealGroup>
+        </ScrollRevealGroup>
 
         {videos.length > 0 && (
           <div className="mt-16 border-t border-ink-800 pt-16">
-            <Reveal variant="left">
+            <ScrollReveal variant="left">
               <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-400">
                 Em obra
               </p>
@@ -67,7 +67,7 @@ export default function DevelopmentsPreview() {
               <p className="mt-2 max-w-xl text-ink-300">
                 Imagens reais das nossas obras e dos prédios já entregues.
               </p>
-            </Reveal>
+            </ScrollReveal>
 
             <div className="mt-10">
               <ConstructionVideosCarousel videos={videos} />
