@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { getFaixa } from "@/lib/mcmv";
-import { getWhatsappUrl } from "@/lib/site-config";
+import { useLeadForm } from "@/components/forms/LeadFormProvider";
 import { submitLead } from "@/lib/submit-lead";
 
 // Simulador em formato de quiz (uma pergunta de cada vez), no mesmo
@@ -53,6 +53,7 @@ type FormState = {
 };
 
 export default function FinancingSimulator() {
+  const { openForm } = useLeadForm();
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [status, setStatus] = useState<"quiz" | "loading" | "result">("quiz");
@@ -219,11 +220,7 @@ export default function FinancingSimulator() {
           </p>
 
           <Button
-            href={getWhatsappUrl(
-              `Olá, simulei um financiamento na Evoluc (${result.faixa.label}, até ${currency(
-                result.financing
-              )} financiados) e quero falar com um consultor.`
-            )}
+            onClick={() => openForm()}
             variant="light"
             className="mt-6 w-full"
             size="lg"

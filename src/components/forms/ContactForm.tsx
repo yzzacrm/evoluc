@@ -31,7 +31,11 @@ type FormState = {
   agree: boolean;
 };
 
-export default function ContactForm() {
+export default function ContactForm({
+  defaultEmpreendimento,
+}: {
+  defaultEmpreendimento?: string;
+} = {}) {
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [status, setStatus] = useState<"idle" | "loading" | "sent">("idle");
@@ -64,7 +68,8 @@ export default function ContactForm() {
       nome: data.name,
       email: data.email,
       telefone: data.phone,
-      origem: "Fale conosco",
+      origem: defaultEmpreendimento ? "Falar com um consultor" : "Fale conosco",
+      empreendimento: defaultEmpreendimento,
       mensagem: [data.subject, data.message].filter(Boolean).join(" — "),
     });
     if (result.success) {
@@ -127,6 +132,11 @@ export default function ContactForm() {
 
   return (
     <div className="rounded-2xl border border-ink-100 bg-white p-6 sm:p-8">
+      {defaultEmpreendimento && (
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-copper-600">
+          Sobre o {defaultEmpreendimento}
+        </p>
+      )}
       {/* Barra de progresso */}
       <div className="flex items-center gap-2">
         {Array.from({ length: TOTAL_STEPS }).map((_, i) => (

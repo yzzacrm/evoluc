@@ -11,7 +11,7 @@ import {
 import { LayoutGrid, MessageCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Development, FloorUnit } from "@/lib/data";
-import { getWhatsappUrl } from "@/lib/site-config";
+import { useLeadForm } from "@/components/forms/LeadFormProvider";
 
 /** -1 representa o térreo; 1..N são os andares, de baixo para cima. */
 type Selection = number | null;
@@ -238,6 +238,8 @@ function FloorPanel({
   label: string;
   onClose: () => void;
 }) {
+  const { openForm } = useLeadForm();
+
   // Trava o scroll da página por trás enquanto a aba flutuante está aberta.
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -345,9 +347,7 @@ function FloorPanel({
                   fotos ou vídeo. Fale com a equipe para conhecer de perto.
                 </p>
                 <Button
-                  href={getWhatsappUrl(
-                    `Olá! Vi a planta ${unit.label} (${label}) do ${dev.name} e quero saber mais sobre o decorado.`
-                  )}
+                  onClick={() => openForm({ empreendimento: dev.name })}
                   variant="light"
                   size="sm"
                 >
