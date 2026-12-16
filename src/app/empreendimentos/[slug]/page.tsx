@@ -113,14 +113,16 @@ export default async function DevelopmentDetailPage({
               </span>
             )}
           </div>
-          <h1 className="font-feature-display mt-5 max-w-3xl text-3xl uppercase leading-[1.05] tracking-tight text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_4px_16px_rgba(0,0,0,0.75),0_12px_40px_rgba(0,0,0,0.5)] sm:text-5xl lg:text-6xl">
+          <h1 className="font-feature-display text-balance mt-5 max-w-3xl text-3xl uppercase leading-[1.05] tracking-tight text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_4px_16px_rgba(0,0,0,0.75),0_12px_40px_rgba(0,0,0,0.5)] sm:text-5xl lg:text-6xl">
             {dev.name}
           </h1>
           <p className="mt-5 flex items-center gap-2 text-sm text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_2px_12px_rgba(0,0,0,0.7)]">
             <MapPin size={16} className="text-white/80" />
             {dev.address ?? `${dev.neighborhood} — ${dev.city}`}
           </p>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_2px_12px_rgba(0,0,0,0.7)] sm:text-lg">{dev.tagline}</p>
+          <p className="font-serif-display text-balance mt-5 max-w-2xl text-xl italic leading-snug text-white/90 [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_2px_12px_rgba(0,0,0,0.7)] sm:text-2xl">
+            {dev.tagline}
+          </p>
           <div className="mt-10 flex flex-wrap gap-4">
             {dev.soldOut ? (
               <Button href="/lancamentos" variant="light" size="lg">

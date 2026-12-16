@@ -96,13 +96,13 @@ export const developments: Development[] = [
     landArea: "2.129 m²",
     units: 176,
     parkingSpots: 93,
-    typologies: "1, 2 e 3 quartos",
-    tagline: "Apartamentos de 1, 2 e 3 quartos, em obras no centro da Vila Carrão.",
+    typologies: "1 e 2 quartos",
+    tagline: "Apartamentos de 1 e 2 quartos, em obras no centro da Vila Carrão.",
     description:
-      "Em um terreno de 2.129 m², o Terras Raras Vila Carrão reúne 176 unidades de 1, 2 e 3 quartos em um dos bairros mais consolidados da Zona Leste. São mais de 600 m² de lazer, plantas bem resolvidas e uma localização que deixa comércio, escolas e vias de acesso perto de você.",
+      "Em um terreno de 2.129 m², o Terras Raras Vila Carrão reúne 176 unidades de 1 e 2 quartos em um dos bairros mais consolidados da Zona Leste. São mais de 600 m² de lazer, plantas bem resolvidas e uma localização que deixa comércio, escolas e vias de acesso perto de você.",
     highlights: [
       "Mais de 600 m² de área de lazer",
-      "Plantas bem resolvidas, de 1 a 3 quartos",
+      "Plantas bem resolvidas, de 1 e 2 quartos",
       "Um dos maiores terrenos já desenvolvidos pela Evoluc",
       "176 unidades para diferentes perfis de família",
       "93 vagas de garagem",

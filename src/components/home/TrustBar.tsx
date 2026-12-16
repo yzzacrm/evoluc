@@ -23,7 +23,7 @@ export default function TrustBar() {
       <Container>
         <ScrollRevealGroup
           variant="scale"
-          className="grid grid-cols-1 divide-y divide-ink-100 rounded-2xl border border-ink-100 bg-white shadow-xl shadow-ink-950/5 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+          className="grid grid-cols-1 divide-y divide-white/40 rounded-2xl border border-white/50 bg-white/60 shadow-xl shadow-ink-950/10 backdrop-blur-xl sm:grid-cols-3 sm:divide-x sm:divide-y-0"
         >
           {items.map(({ title, subtitle }) => (
             <div key={title} className="px-6 py-6 sm:px-8 sm:py-8">
