@@ -32,7 +32,7 @@ const archivoBlack = Archivo_Black({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.evolucengenharia.com.br"),
+  metadataBase: new URL("https://www.evolucconstrutora.com.br"),
   title: {
     default: "Evoluc | Construtora e Incorporadora em São Paulo",
     template: "%s | Evoluc",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: "Evoluc | Construtora e Incorporadora em São Paulo",
     description:
       "Construindo conforto, estética e segurança desde 2012. Conheça nossos lançamentos e a área exclusiva do morador.",
-    url: "https://www.evolucengenharia.com.br",
+    url: "https://www.evolucconstrutora.com.br",
     siteName: "Evoluc",
     locale: "pt_BR",
     type: "website",
@@ -60,9 +60,9 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://www.evolucengenharia.com.br/#organization",
+  "@id": "https://www.evolucconstrutora.com.br/#organization",
   name: siteConfig.name,
-  url: "https://www.evolucengenharia.com.br",
+  url: "https://www.evolucconstrutora.com.br",
   foundingDate: String(siteConfig.founded),
   telephone: siteConfig.phone,
   email: siteConfig.email,

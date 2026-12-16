@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { developments, deliveredExamples, blogPosts } from "@/lib/data";
 
-const BASE_URL = "https://www.evolucengenharia.com.br";
+const BASE_URL = "https://www.evolucconstrutora.com.br";
 
 const staticRoutes = [
   "",
