@@ -10,11 +10,13 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import { siteConfig } from "@/lib/site-config";
 
 // Igual ao anúncio de referência ("Torre Éther"): a foto não fica num
-// cartão separado do texto — ela É o fundo da seção. Conforme a pessoa
-// rola, a foto recua lateralmente (fade com borda diagonal) revelando
-// o azul-marinho por trás, até sobrar só o azul com o texto. No mobile
-// a foto vira um banner no topo, com fade simples para o azul embaixo,
-// e o texto sempre abaixo dela.
+// cartão separado do texto — ela É o fundo da seção, do lado esquerdo,
+// em QUALQUER tamanho de tela (sem empilhar foto em cima/texto embaixo
+// no mobile). Conforme a pessoa rola, a foto recua lateralmente (fade
+// com borda diagonal) revelando o azul-marinho por trás, até sobrar só
+// o azul com o texto. Esse é o modelo-base pra repetir em outras seções
+// parecidas — por ora só com a foto; quando o vídeo vertical do Oberon
+// chegar, troca a <Image> por um <video> aqui.
 
 export default function AboutPreview() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -35,12 +37,13 @@ export default function AboutPreview() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate overflow-hidden bg-ink-950 sm:flex sm:min-h-[640px] sm:items-center sm:py-28"
+      className="relative isolate flex min-h-[460px] items-center overflow-hidden bg-ink-950 py-16 sm:min-h-[640px] sm:py-28"
     >
-      {/* Fundo (telas sm+): a foto ocupa o lado esquerdo e recua com o scroll. */}
+      {/* Fundo: a foto ocupa o lado esquerdo em qualquer tamanho de tela, e
+          recua com o scroll. */}
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-0 hidden w-[64%] sm:block"
+        className="pointer-events-none absolute inset-y-0 left-0 w-[52%] sm:w-[58%] lg:w-[64%]"
         style={
           reduceMotion
             ? { opacity: 0.7 }
@@ -52,47 +55,35 @@ export default function AboutPreview() {
           alt="Vista aérea do Oberon Itaquera, empreendimento entregue pela Evoluc"
           fill
           className="object-cover"
-          sizes="64vw"
+          sizes="(min-width: 1024px) 64vw, (min-width: 640px) 58vw, 52vw"
         />
       </motion.div>
-      <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-transparent via-ink-950/10 to-ink-950 sm:block" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-ink-950/10 to-ink-950" />
 
-      {/* Banner no topo (mobile): foto cheia com fade simples para o azul. */}
-      <div className="relative aspect-[4/3] w-full sm:hidden">
-        <Image
-          src="/videos/obras/oberon-obra-poster.jpg"
-          alt="Vista aérea do Oberon Itaquera, empreendimento entregue pela Evoluc"
-          fill
-          className="object-cover"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-transparent" />
-      </div>
-
-      <Container className="relative py-14 sm:py-0">
+      <Container className="relative">
         <div className="flex justify-end">
-          <ScrollReveal className="max-w-sm sm:max-w-xs lg:max-w-md">
-            <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-copper-400">
+          <ScrollReveal className="max-w-[46%] sm:max-w-xs lg:max-w-md">
+            <p className="text-[0.6rem] font-medium uppercase tracking-[0.2em] text-copper-400 sm:text-[0.7rem] sm:tracking-[0.3em]">
               Quem somos
             </p>
-            <h2 className="font-feature-display mt-4 text-2xl uppercase leading-[1.05] tracking-tight text-white sm:text-[2.3rem]">
+            <h2 className="font-feature-display mt-3 text-base uppercase leading-[1.1] tracking-tight text-white sm:mt-4 sm:text-2xl sm:leading-[1.05] lg:text-[2.3rem]">
               Uma construtora que{" "}
               <span className="text-copper-400">cresce pela forma como trabalha</span>
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-ink-300">
+            <p className="mt-3 text-xs leading-relaxed text-ink-300 sm:mt-5 sm:text-base">
               Nascemos em {siteConfig.founded} com um compromisso simples:
               entregar o melhor a quem confia em nós. Crescemos pela
               competência e pela dedicação das nossas equipes, levando
               conforto, estética e segurança a cada bairro onde construímos.
             </p>
-            <p className="mt-4 text-base leading-relaxed text-ink-300">
+            <p className="mt-2 text-xs leading-relaxed text-ink-300 sm:mt-4 sm:text-base">
               Nossos processos são certificados pelo PBQP-H, e o
               relacionamento não termina na entrega das chaves: é para isso
               que existe a Área do Morador.
             </p>
             <Link
               href="/quem-somos"
-              className="mt-8 inline-flex items-center gap-1 border-b border-white/20 pb-1 text-sm font-medium text-white transition-colors hover:border-white"
+              className="mt-4 inline-flex items-center gap-1 border-b border-white/20 pb-1 text-xs font-medium text-white transition-colors hover:border-white sm:mt-8 sm:text-sm"
             >
               Conhecer a nossa história
               <ArrowRight size={16} />
