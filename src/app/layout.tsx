@@ -3,6 +3,7 @@ import { Archivo_Black, Montserrat, Playfair_Display } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsappButton from "@/components/layout/WhatsappButton";
+import LeadFormProvider from "@/components/forms/LeadFormProvider";
 import JsonLd from "@/components/JsonLd";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
@@ -84,10 +85,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-ink-950 text-ink-100">
         <JsonLd data={organizationJsonLd} />
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <WhatsappButton />
+        <LeadFormProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <WhatsappButton />
+        </LeadFormProvider>
       </body>
     </html>
   );

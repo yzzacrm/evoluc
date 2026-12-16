@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/Button";
 import Reveal, { RevealGroup } from "@/components/ui/Reveal";
 import FloorSelector from "@/components/developments/FloorSelector";
 import GalleryCarousel from "@/components/developments/GalleryCarousel";
+import ConsultantButton from "@/components/forms/ConsultantButton";
 import JsonLd from "@/components/JsonLd";
 import { developments, deliveredExamples, Development } from "@/lib/data";
-import { getWhatsappUrl } from "@/lib/site-config";
 import {
   LandPlot,
   Car,
@@ -135,15 +135,9 @@ export default async function DevelopmentDetailPage({
                 Simular financiamento
               </Button>
             )}
-            <Button
-              href={getWhatsappUrl(
-                `Olá! Tenho interesse no ${dev.name} e quero falar com um consultor.`
-              )}
-              variant="ghost"
-              size="lg"
-            >
+            <ConsultantButton empreendimento={dev.name} variant="ghost" size="lg">
               Falar com um consultor
-            </Button>
+            </ConsultantButton>
             {dev.tour3dUrl && (
               <Button href={dev.tour3dUrl} variant="ghost" size="lg">
                 <View size={16} />
@@ -394,17 +388,13 @@ export default async function DevelopmentDetailPage({
                     ? "Este empreendimento está 100% vendido. Nossa equipe apresenta a você as unidades disponíveis hoje."
                     : "Fale com a equipe comercial e receba a tabela de preços e a disponibilidade de unidades."}
                 </p>
-                <Button
-                  href={getWhatsappUrl(
-                    dev.soldOut
-                      ? `Olá! Vi que o ${dev.name} está 100% vendido e quero conhecer os lançamentos disponíveis.`
-                      : `Olá! Quero saber mais sobre o ${dev.name} — tabela de preços e disponibilidade de unidades.`
-                  )}
+                <ConsultantButton
+                  empreendimento={dev.name}
                   variant="light"
                   className="mt-6 w-full"
                 >
                   Falar com um consultor
-                </Button>
+                </ConsultantButton>
               </div>
             </aside>
           </div>
