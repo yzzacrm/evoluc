@@ -86,28 +86,24 @@ export default async function DevelopmentDetailPage({
   return (
     <>
       <JsonLd data={developmentJsonLd} />
-      <div className="relative flex min-h-[85svh] flex-col overflow-hidden bg-ink-950 pb-10 pt-28 sm:min-h-0 sm:pb-16 sm:pt-40">
+      <div className="relative overflow-hidden bg-ink-950 pt-0 sm:pb-16 sm:pt-40">
+        {/* No celular o vídeo fica limpo (sem texto em cima) num bloco
+            próprio no topo; o texto vem depois, centralizado, num fundo
+            sólido. No desktop o vídeo volta a ser o fundo cheio, com o
+            texto sobreposto, como sempre foi. */}
         {dev.heroVideo && (
-          <>
-            <video
-              className="absolute inset-0 h-full w-full object-cover"
-              src={dev.heroVideo.src}
-              poster={dev.heroVideo.poster}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-            />
-            {/* No celular o texto fica ancorado embaixo (veja o mt-auto no
-                Container abaixo); essa sombra garante leitura ali mesmo
-                que o vídeo tenha gente/claridade na parte de baixo do
-                quadro. No desktop o texto já fica no alto, então não
-                precisa dela. */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/80 via-black/30 to-transparent sm:hidden" />
-          </>
+          <video
+            className="relative h-[56vh] w-full object-cover sm:absolute sm:inset-0 sm:h-full"
+            src={dev.heroVideo.src}
+            poster={dev.heroVideo.poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+          />
         )}
-        <Container className="relative mt-auto sm:mt-0">
+        <Container className="relative pb-12 pt-8 sm:pb-0 sm:pt-0">
           <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
             <span className="inline-block rounded-full border border-white/40 bg-black/20 px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-white backdrop-blur [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
               {statusLabel[dev.status]}
