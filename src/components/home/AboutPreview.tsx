@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -12,55 +12,88 @@ import { siteConfig } from "@/lib/site-config";
 // Igual ao anúncio de referência ("Torre Éther"): a foto não fica num
 // cartão separado do texto — ela É o fundo da seção, do lado esquerdo,
 // em QUALQUER tamanho de tela (sem empilhar foto em cima/texto embaixo
-// no mobile). Conforme a pessoa rola, a foto recua lateralmente (fade
-// com borda diagonal) revelando o azul-marinho por trás, até sobrar só
-// o azul com o texto. Esse é o modelo-base pra repetir em outras seções
-// parecidas — por ora só com a foto; quando o vídeo vertical do Oberon
-// chegar, troca a <Image> por um <video> aqui.
+// no mobile). O vídeo da obra do Oberon só roda enquanto a pessoa rola a
+// página (acelerado, para dar mais sensação de movimento) e pausa assim
+// que o scroll para — e tem só um fade lateral fixo, suave, onde encontra
+// o azul-marinho; ele não some nem recua com o scroll. Esse é o
+// modelo-base pra repetir em outras seções parecidas; quando o vídeo
+// VERTICAL do Oberon chegar, só trocar o src abaixo.
 
 export default function AboutPreview() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const reduceMotion = useReducedMotion();
-  // Acompanha o CENTRO da seção (não o topo): assim a foto continua
-  // completa enquanto a seção está na posição natural de leitura (no
-  // meio da tela) e só começa a recuar depois que a pessoa já passou
-  // desse ponto e segue rolando.
+  // Acompanha o CENTRO da seção (não o topo): usado só para um leve
+  // zoom contínuo (profundidade), não para esconder a imagem.
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["center 55%", "center 0%"],
   });
+  const scale = useTransform(scrollYProgress, [0, 1], [1.08, 1]);
 
-  // Borda da foto (em % da largura da seção): começa cobrindo quase tudo
-  // e recua até sobrar só uma faixa estreita à esquerda.
-  const maskImage = useTransform(scrollYProgress, (p) => {
-    const edge = 118 - p * 85;
-    return `linear-gradient(100deg, black ${edge - 22}%, transparent ${edge}%)`;
-  });
-  const scale = useTransform(scrollYProgress, [0, 1], [1.1, 1]);
+  // Fade lateral fixo (não depende do scroll): a foto/vídeo fica sempre
+  // completo, só com uma borda diagonal suave onde encontra o fundo.
+  const lateralFade =
+    "linear-gradient(100deg, black 0%, black 78%, transparent 97%)";
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const video = videoRef.current;
+    if (!video) return;
+    video.playbackRate = 1.6;
+
+    // O vídeo só avança enquanto a pessoa está rolando a página: toca a
+    // cada evento de scroll e pausa pouco depois que o scroll para, dando
+    // a sensação de que o movimento do vídeo é "puxado" pelo scroll.
+    let pauseTimer: ReturnType<typeof setTimeout>;
+    const handleScroll = () => {
+      video.play().catch(() => {});
+      clearTimeout(pauseTimer);
+      pauseTimer = setTimeout(() => video.pause(), 220);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      clearTimeout(pauseTimer);
+    };
+  }, [reduceMotion]);
 
   return (
     <section
       ref={sectionRef}
       className="relative isolate flex min-h-[460px] items-center overflow-hidden bg-ink-950 py-16 sm:min-h-[640px] sm:py-28"
     >
-      {/* Fundo: a foto ocupa o lado esquerdo em qualquer tamanho de tela, e
-          recua com o scroll. */}
+      {/* Fundo: o vídeo da obra ocupa o lado esquerdo em qualquer tamanho de
+          tela, com um fade lateral fixo para casar com o azul-marinho. */}
       <motion.div
         aria-hidden
         className="pointer-events-none absolute inset-y-0 left-0 w-[52%] sm:w-[58%] lg:w-[64%]"
-        style={
-          reduceMotion
-            ? { opacity: 0.7 }
-            : { WebkitMaskImage: maskImage, maskImage, scale }
-        }
+        style={{
+          WebkitMaskImage: lateralFade,
+          maskImage: lateralFade,
+          scale: reduceMotion ? 1 : scale,
+        }}
       >
-        <Image
-          src="/videos/obras/oberon-obra-poster.jpg"
-          alt="Vista aérea do Oberon Itaquera, empreendimento entregue pela Evoluc"
-          fill
-          className="object-cover"
-          sizes="(min-width: 1024px) 64vw, (min-width: 640px) 58vw, 52vw"
-        />
+        {reduceMotion ? (
+          <Image
+            src="/videos/obras/oberon-obra-poster.jpg"
+            alt="Vista aérea do Oberon Itaquera, empreendimento entregue pela Evoluc"
+            fill
+            className="object-cover"
+            sizes="(min-width: 1024px) 64vw, (min-width: 640px) 58vw, 52vw"
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            muted
+            loop
+            playsInline
+            poster="/videos/obras/oberon-obra-poster.jpg"
+            className="absolute inset-0 h-full w-full object-cover"
+          >
+            <source src="/videos/obras/oberon-obra.mp4" type="video/mp4" />
+          </video>
+        )}
       </motion.div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-ink-950/10 to-ink-950" />
 
