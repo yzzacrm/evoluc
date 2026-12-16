@@ -4,6 +4,7 @@ import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal, { RevealGroup } from "@/components/ui/Reveal";
 import DevelopmentCard from "@/components/developments/DevelopmentCard";
+import ConstructionVideosCarousel from "@/components/developments/ConstructionVideosCarousel";
 import { developments, deliveredExamples, Development } from "@/lib/data";
 
 const featuredSlugs = ["terras-raras-vila-carrao", "oberon-itaquera", "vista-livre"];
@@ -68,39 +69,9 @@ export default function DevelopmentsPreview() {
               </p>
             </Reveal>
 
-            <RevealGroup
-              variant="scale"
-              className="scrollbar-hide -mx-6 mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-4"
-            >
-              {videos.map((dev) => (
-                <div
-                  key={dev.slug}
-                  className="w-[85vw] shrink-0 snap-start sm:w-[520px]"
-                >
-                  <div className="overflow-hidden rounded-2xl bg-ink-950">
-                    <video
-                      className="aspect-video w-full"
-                      src={dev.constructionVideo!.src}
-                      poster={dev.constructionVideo!.poster}
-                      aria-label={
-                        dev.status === "entregue"
-                          ? `Vídeo do empreendimento — ${dev.name}`
-                          : `Vídeo da obra — ${dev.name}`
-                      }
-                      controls
-                      playsInline
-                      preload="metadata"
-                    />
-                  </div>
-                  <p className="font-display mt-4 text-lg font-bold text-white">
-                    {dev.name}
-                  </p>
-                  <p className="text-sm text-ink-300">
-                    {dev.neighborhood} — {dev.city}
-                  </p>
-                </div>
-              ))}
-            </RevealGroup>
+            <div className="mt-10">
+              <ConstructionVideosCarousel videos={videos} />
+            </div>
           </div>
         )}
       </Container>
