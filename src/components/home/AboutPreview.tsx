@@ -21,9 +21,13 @@ import { siteConfig } from "@/lib/site-config";
 export default function AboutPreview() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
+  // Acompanha o CENTRO da seção (não o topo): assim a foto continua
+  // completa enquanto a seção está na posição natural de leitura (no
+  // meio da tela) e só começa a recuar depois que a pessoa já passou
+  // desse ponto e segue rolando.
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start 80%", "start 10%"],
+    offset: ["center 55%", "center 0%"],
   });
 
   // Borda da foto (em % da largura da seção): começa cobrindo quase tudo
