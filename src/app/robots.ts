@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://www.evolucengenharia.com.br/sitemap.xml",
+    sitemap: "https://www.evolucconstrutora.com.br/sitemap.xml",
   };
 }

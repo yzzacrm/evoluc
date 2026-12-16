@@ -65,7 +65,7 @@ export default async function DevelopmentDetailPage({
     "@type": "ApartmentComplex",
     name: dev.name,
     description: dev.description,
-    url: `https://www.evolucengenharia.com.br/empreendimentos/${dev.slug}`,
+    url: `https://www.evolucconstrutora.com.br/empreendimentos/${dev.slug}`,
     numberOfAccommodationUnits: dev.units || undefined,
     address: {
       "@type": "PostalAddress",
@@ -75,7 +75,7 @@ export default async function DevelopmentDetailPage({
       addressCountry: "BR",
     },
     image: (dev.gallery?.length ? dev.gallery : [dev.heroImage]).map(
-      (src) => `https://www.evolucengenharia.com.br${src}`
+      (src) => `https://www.evolucconstrutora.com.br${src}`
     ),
     amenityFeature: dev.amenities.map((a) => ({
       "@type": "LocationFeatureSpecification",
