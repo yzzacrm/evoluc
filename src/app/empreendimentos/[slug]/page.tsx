@@ -86,7 +86,7 @@ export default async function DevelopmentDetailPage({
   return (
     <>
       <JsonLd data={developmentJsonLd} />
-      <div className="relative overflow-hidden bg-ink-950 pb-16 pt-36 sm:pt-40">
+      <div className="relative flex min-h-[85svh] flex-col overflow-hidden bg-ink-950 pb-10 pt-28 sm:min-h-0 sm:pb-16 sm:pt-40">
         {dev.heroVideo && (
           <>
             <video
@@ -99,10 +99,16 @@ export default async function DevelopmentDetailPage({
               playsInline
               preload="auto"
             />
+            {/* No celular o texto fica ancorado embaixo (veja o mt-auto no
+                Container abaixo); essa sombra garante leitura ali mesmo
+                que o vídeo tenha gente/claridade na parte de baixo do
+                quadro. No desktop o texto já fica no alto, então não
+                precisa dela. */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/80 via-black/30 to-transparent sm:hidden" />
           </>
         )}
-        <Container className="relative">
-          <div className="flex flex-wrap items-center gap-3">
+        <Container className="relative mt-auto sm:mt-0">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
             <span className="inline-block rounded-full border border-white/40 bg-black/20 px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-white backdrop-blur [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
               {statusLabel[dev.status]}
             </span>
@@ -113,17 +119,17 @@ export default async function DevelopmentDetailPage({
               </span>
             )}
           </div>
-          <h1 className="font-feature-display text-balance mt-5 max-w-3xl text-3xl uppercase leading-[1.05] tracking-tight text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_4px_16px_rgba(0,0,0,0.75),0_12px_40px_rgba(0,0,0,0.5)] sm:text-5xl lg:text-6xl">
+          <h1 className="font-feature-display text-balance mx-auto mt-5 max-w-3xl text-center text-3xl uppercase leading-[1.05] tracking-tight text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_4px_16px_rgba(0,0,0,0.75),0_12px_40px_rgba(0,0,0,0.5)] sm:mx-0 sm:text-left sm:text-5xl lg:text-6xl">
             {dev.name}
           </h1>
-          <p className="mt-5 flex items-center gap-2 text-sm text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_2px_12px_rgba(0,0,0,0.7)]">
+          <p className="mt-5 flex items-center justify-center gap-2 text-sm text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_2px_12px_rgba(0,0,0,0.7)] sm:justify-start">
             <MapPin size={16} className="text-white/80" />
             {dev.address ?? `${dev.neighborhood} — ${dev.city}`}
           </p>
-          <p className="font-serif-display text-balance mt-5 max-w-2xl text-xl italic leading-snug text-white/90 [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_2px_12px_rgba(0,0,0,0.7)] sm:text-2xl">
+          <p className="font-serif-display text-balance mx-auto mt-5 max-w-2xl text-center text-xl italic leading-snug text-white/90 [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_2px_12px_rgba(0,0,0,0.7)] sm:mx-0 sm:text-left sm:text-2xl">
             {dev.tagline}
           </p>
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div className="mt-10 flex flex-wrap justify-center gap-4 sm:justify-start">
             {dev.soldOut ? (
               <Button href="/lancamentos" variant="light" size="lg">
                 Ver lançamentos
