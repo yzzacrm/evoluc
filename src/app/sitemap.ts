@@ -15,7 +15,6 @@ const staticRoutes = [
   "/seja-um-consultor-de-vendas",
   "/simular-financiamento",
   "/fale-conosco",
-  "/area-do-morador",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

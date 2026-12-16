@@ -2,7 +2,6 @@ import ScrollFrameHero from "@/components/home/ScrollFrameHero";
 import TrustBar from "@/components/home/TrustBar";
 import DevelopmentsPreview from "@/components/home/DevelopmentsPreview";
 import AboutPreview from "@/components/home/AboutPreview";
-import PortalTeaser from "@/components/home/PortalTeaser";
 import BlogPreview from "@/components/home/BlogPreview";
 import FinalCta from "@/components/home/FinalCta";
 
@@ -13,7 +12,6 @@ export default function Home() {
       <TrustBar />
       <DevelopmentsPreview />
       <AboutPreview />
-      <PortalTeaser />
       <BlogPreview />
       <FinalCta />
     </>
