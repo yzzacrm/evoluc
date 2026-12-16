@@ -1,8 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
+import ScrollRevealImage from "@/components/ui/ScrollRevealImage";
 import { siteConfig } from "@/lib/site-config";
 
 export default function AboutPreview() {
@@ -10,15 +10,11 @@ export default function AboutPreview() {
     <section className="py-20 sm:py-28">
       <Container>
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:items-center">
-          <Reveal
-            variant="left"
-            className="relative aspect-video overflow-hidden rounded-2xl bg-ink-900"
-          >
-            <Image
+          <Reveal variant="left">
+            <ScrollRevealImage
               src="/videos/obras/oberon-obra-poster.jpg"
               alt="Vista aérea do Oberon Itaquera, empreendimento entregue pela Evoluc"
-              fill
-              className="object-cover"
+              className="aspect-video rounded-2xl bg-ink-900"
               sizes="(min-width: 1024px) 50vw, 100vw"
             />
           </Reveal>
