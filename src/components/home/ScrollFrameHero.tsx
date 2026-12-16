@@ -21,14 +21,24 @@ import { siteConfig } from "@/lib/site-config";
 // Diferente do <video>, não depende do navegador decodificar vídeo durante
 // o scroll, então não há risco de tela preta/azulada no primeiro scroll
 // no mobile.
-
+//
+// REVERSE_FRAMES: o vídeo original vai de dia pra noite e depois dá um
+// zoom no prédio à noite. O cliente pediu o inverso (começa de noite e
+// depois amanhece), então os quadros são lidos de trás pra frente — sem
+// precisar gerar um vídeo novo.
 const FRAME_COUNT = 96;
+const REVERSE_FRAMES = true;
 
-// Uma legenda por trecho do vídeo; `ate` é a fração do scroll em que o
-// trecho termina (dia virando noite até 50%, aproximação depois).
+function toFileIndex(progressIndex: number) {
+  return REVERSE_FRAMES ? FRAME_COUNT - 1 - progressIndex : progressIndex;
+}
+
+// Uma legenda por trecho do scroll (já na ordem invertida); `ate` é a
+// fração do scroll em que o trecho termina (zoom saindo do prédio à
+// noite até 50%, noite amanhecendo depois).
 const CAPTIONS = [
-  { ate: 0.5, texto: "Onde o dia termina, sua história começa." },
-  { ate: 1.01, texto: "Terras Raras Vila Carrão." },
+  { ate: 0.5, texto: "Terras Raras Vila Carrão." },
+  { ate: 1.01, texto: "Onde a noite termina, o dia começa." },
 ];
 
 type Source = {
@@ -188,11 +198,11 @@ export default function ScrollFrameHero() {
       smoothedProgressRef.current += (target - smoothedProgressRef.current) * 0.12;
       const progress = smoothedProgressRef.current;
 
-      const index = Math.min(
+      const progressIndex = Math.min(
         FRAME_COUNT - 1,
         Math.max(0, Math.round(progress * (FRAME_COUNT - 1)))
       );
-      requestFrame(source, index);
+      requestFrame(source, toFileIndex(progressIndex));
       setIntroOpacity(1 - clamp01(progress / 0.06));
       setScrollCueOpacity(1 - clamp01(progress / 0.04));
       setCaptionIndex(Math.max(0, CAPTIONS.findIndex((c) => progress < c.ate)));
@@ -211,18 +221,21 @@ export default function ScrollFrameHero() {
     };
 
     resizeCanvas();
-    requestFrame(source, 0);
+    requestFrame(source, toFileIndex(0));
 
-    let nextIndex = 6;
+    // Prioriza os quadros do início do scroll (agora no fim do arquivo,
+    // por causa do REVERSE_FRAMES) pra garantir que o primeiro scroll no
+    // mobile já encontre os quadros carregados.
+    let nextOffset = 6;
     let idleHandle: number | undefined;
     let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
     const loadBatch = () => {
-      const end = Math.min(FRAME_COUNT, nextIndex + 8);
-      while (nextIndex < end) {
-        loadFrame(source, nextIndex);
-        nextIndex += 1;
+      const end = Math.min(FRAME_COUNT, nextOffset + 8);
+      while (nextOffset < end) {
+        loadFrame(source, toFileIndex(nextOffset));
+        nextOffset += 1;
       }
-      if (nextIndex < FRAME_COUNT) {
+      if (nextOffset < FRAME_COUNT) {
         if ("requestIdleCallback" in window) {
           idleHandle = window.requestIdleCallback(loadBatch, { timeout: 500 });
         } else {
